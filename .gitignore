@@ -1,0 +1,11 @@
+*.xcodeproj/
+build/
+DerivedData/
+Payload/
+*.ipa
+.DS_Store
+App/Info.plist
+App/Parole.entitlements
+Clavier/Info.plist
+Clavier/ParoleClavier.entitlements
+essais

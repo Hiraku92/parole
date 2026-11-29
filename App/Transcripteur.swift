@@ -1,0 +1,145 @@
+import AVFoundation
+import Foundation
+import Speech
+import WhisperKit
+
+enum ErreurTranscription: LocalizedError {
+    case modeleIndisponible
+    case appleIndisponible
+
+    var errorDescription: String? {
+        switch self {
+        case .modeleIndisponible: "Le modèle Whisper n'est pas encore chargé."
+        case .appleIndisponible: "La reconnaissance d'Apple n'est pas disponible en français sur cet iPhone."
+        }
+    }
+}
+
+/// Les moteurs de reconnaissance, tous sur l'iPhone, sans connexion une fois les modèles téléchargés.
+actor Transcripteur {
+    static let shared = Transcripteur()
+
+    private var whisper: WhisperKit?
+    private var modeleCharge: Moteur?
+
+    /// Télécharge (la première fois) puis charge le modèle Whisper choisi.
+    func preparer(_ moteur: Moteur, progression: @escaping @Sendable (Double, String) -> Void) async throws {
+        guard moteur != .apple else {
+            try await preparerApple(progression: progression)
+            return
+        }
+        if modeleCharge == moteur, whisper != nil { return }
+        whisper = nil
+        modeleCharge = nil
+
+        progression(0, "Téléchargement du modèle")
+        let dossier = try await WhisperKit.download(variant: moteur.rawValue, progressCallback: { p in
+            progression(p.fractionCompleted * 0.9, "Téléchargement du modèle")
+        })
+        progression(0.92, "Préparation du modèle (la première fois, ça peut prendre une minute)")
+        // Pas de GPU : il est interdit en arrière-plan, et la dictée lancée depuis le clavier
+        // se transcrit pendant que l'app est en arrière-plan. Le Neural Engine fait le travail.
+        let calcul = ModelComputeOptions(melCompute: .cpuOnly, audioEncoderCompute: .cpuAndNeuralEngine, textDecoderCompute: .cpuAndNeuralEngine)
+        let config = WhisperKitConfig(model: moteur.rawValue, modelFolder: dossier.path, computeOptions: calcul,
+                                      verbose: false, prewarm: true, load: true, download: false)
+        whisper = try await WhisperKit(config)
+        modeleCharge = moteur
+        progression(1, "Prêt")
+    }
+
+    func estPret(_ moteur: Moteur) -> Bool {
+        moteur == .apple || (modeleCharge == moteur && whisper != nil)
+    }
+
+    func transcrire(_ audio: [Float], fichier: URL?, moteur: Moteur, vocabulaire: [String]) async throws -> String {
+        switch moteur {
+        case .apple:
+            guard let fichier else { throw ErreurTranscription.appleIndisponible }
+            return try await transcrireApple(fichier, vocabulaire: vocabulaire)
+        default:
+            if modeleCharge != moteur { try await preparer(moteur) { _, _ in } }
+            return try await transcrireWhisper(audio, vocabulaire: vocabulaire)
+        }
+    }
+
+    // MARK: Whisper
+
+    private func transcrireWhisper(_ audio: [Float], vocabulaire: [String]) async throws -> String {
+        guard let whisper else { throw ErreurTranscription.modeleIndisponible }
+        var options = DecodingOptions()
+        options.task = .transcribe
+        options.language = "fr"
+        options.temperature = 0
+        options.skipSpecialTokens = true
+        options.withoutTimestamps = true
+        options.chunkingStrategy = .vad
+
+        // L'amorce oriente Whisper : une phrase bien ponctuée + le vocabulaire personnel.
+        let amorce = Self.amorce(vocabulaire)
+        if let tokenizer = whisper.tokenizer {
+            let jetons = tokenizer.encode(text: " " + amorce).filter { $0 < tokenizer.specialTokens.specialTokenBegin }
+            options.promptTokens = Array(jetons.suffix(200))
+            options.usePrefillPrompt = true
+        }
+
+        let resultats = try await whisper.transcribe(audioArray: audio, decodeOptions: options)
+        var texte = resultats.map(\.text).joined(separator: " ")
+        texte = texte.replacingOccurrences(of: #"<\|[^|]*\|>"#, with: "", options: .regularExpression)
+        texte = texte.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Sur un silence, Whisper recrache parfois l'amorce : on l'ignore.
+        if !texte.isEmpty, amorce.localizedCaseInsensitiveContains(texte) { return "" }
+        return texte
+    }
+
+    static func amorce(_ vocabulaire: [String]) -> String {
+        var t = "Bonjour, voici une dictée en français, avec une ponctuation soignée."
+        if !vocabulaire.isEmpty {
+            t += " Noms et mots employés : " + vocabulaire.prefix(80).joined(separator: ", ") + "."
+        }
+        return t
+    }
+
+    // MARK: Apple (SpeechAnalyzer, iOS 26)
+
+    private func localeApple() async -> Locale? {
+        await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: "fr-FR"))
+    }
+
+    private func preparerApple(progression: @escaping @Sendable (Double, String) -> Void) async throws {
+        guard let locale = await localeApple() else { throw ErreurTranscription.appleIndisponible }
+        let module = SpeechTranscriber(locale: locale, preset: .transcription)
+        if let demande = try await AssetInventory.assetInstallationRequest(supporting: [module]) {
+            progression(0.1, "Téléchargement du modèle d'Apple")
+            try await demande.downloadAndInstall()
+        }
+        progression(1, "Prêt")
+    }
+
+    private func transcrireApple(_ fichier: URL, vocabulaire: [String]) async throws -> String {
+        guard let locale = await localeApple() else { throw ErreurTranscription.appleIndisponible }
+        let module = SpeechTranscriber(locale: locale, preset: .transcription)
+        if let demande = try await AssetInventory.assetInstallationRequest(supporting: [module]) {
+            try await demande.downloadAndInstall()
+        }
+        let analyseur = SpeechAnalyzer(modules: [module])
+        if !vocabulaire.isEmpty {
+            let contexte = AnalysisContext()
+            contexte.contextualStrings[.general] = vocabulaire
+            try await analyseur.setContext(contexte)
+        }
+        let lecture = Task {
+            var texte = ""
+            for try await resultat in module.results {
+                texte += String(resultat.text.characters)
+            }
+            return texte
+        }
+        let audio = try AVAudioFile(forReading: fichier)
+        if let dernier = try await analyseur.analyzeSequence(from: audio) {
+            try await analyseur.finalizeAndFinish(through: dernier)
+        } else {
+            await analyseur.cancelAndFinishNow()
+        }
+        return try await lecture.value.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}

@@ -1,0 +1,83 @@
+name: Parole
+options:
+  bundleIdPrefix: io.github.hiraku92
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+packages:
+  ArgmaxOSS:
+    url: https://github.com/argmaxinc/argmax-oss-swift.git
+    from: "1.1.0"
+targets:
+  Parole:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    dependencies:
+      - package: ArgmaxOSS
+        product: WhisperKit
+      - target: ParoleClavier
+        embed: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Parole
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        NSMicrophoneUsageDescription: Parole écoute ta voix pour la transformer en texte, directement sur l'iPhone.
+        NSSpeechRecognitionUsageDescription: Parole peut utiliser la reconnaissance vocale d'Apple, sur l'iPhone.
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.hiraku92.parole
+            CFBundleURLSchemes: [parole]
+    entitlements:
+      path: App/Parole.entitlements
+      properties:
+        com.apple.security.application-groups: [group.io.github.hiraku92.parole]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.hiraku92.parole
+  ParoleClavier:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Clavier
+      - path: Shared
+    info:
+      path: Clavier/Info.plist
+      properties:
+        CFBundleDisplayName: Parole
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: fr-FR
+            RequestsOpenAccess: true
+    entitlements:
+      path: Clavier/ParoleClavier.entitlements
+      properties:
+        com.apple.security.application-groups: [group.io.github.hiraku92.parole]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.hiraku92.parole.clavier
+        APPLICATION_EXTENSION_API_ONLY: "NO"
