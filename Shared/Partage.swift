@@ -42,18 +42,18 @@ enum ModeEcriture: String, Codable, CaseIterable, Identifiable, Sendable {
 
 /// Moteur de reconnaissance vocale.
 enum Moteur: String, Codable, CaseIterable, Identifiable, Sendable {
-    case whisperLarge = "openai_whisper-large-v3-v20240930"
-    case whisperTurbo = "openai_whisper-large-v3-v20240930_turbo"
-    case whisperCompact = "openai_whisper-large-v3-v20240930_626MB"
+    // Seules les versions compressées de large-v3 tiennent dans la mémoire d'un iPhone
+    // (liste des modèles pris en charge par Argmax pour les iPhone 15 à 17).
+    case whisperLarge = "openai_whisper-large-v3_947MB"
+    case whisperTurbo = "openai_whisper-large-v3-v20240930_626MB"
     case apple = "apple"
 
     var id: String { rawValue }
 
     var nom: String {
         switch self {
-        case .whisperLarge: "Whisper large-v3 (le plus précis)"
-        case .whisperTurbo: "Whisper large-v3 turbo (rapide)"
-        case .whisperCompact: "Whisper large-v3 compact (626 Mo)"
+        case .whisperLarge: "Whisper large-v3 (le plus précis, 947 Mo)"
+        case .whisperTurbo: "Whisper large-v3 turbo (plus rapide, 626 Mo)"
         case .apple: "Apple (intégré à iOS)"
         }
     }
@@ -76,6 +76,29 @@ struct Reglages: Codable, Equatable, Sendable {
     var vibrationsTouches: Bool = true
     /// Minutes pendant lesquelles le micro reste prêt après une dictée (dictée sans changer d'app).
     var sessionMinutes: Int = 5
+
+    init() {}
+
+    /// Lecture tolérante : un réglage inconnu (ancienne version) reprend sa valeur par défaut
+    /// sans faire perdre les autres, en particulier le vocabulaire.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = Reglages()
+        moteur = (try? c.decode(Moteur.self, forKey: .moteur)) ?? d.moteur
+        mode = (try? c.decode(ModeEcriture.self, forKey: .mode)) ?? d.mode
+        mailAuto = (try? c.decode(Bool.self, forKey: .mailAuto)) ?? d.mailAuto
+        vocabulaire = (try? c.decode([String].self, forKey: .vocabulaire)) ?? d.vocabulaire
+        retirerHesitations = (try? c.decode(Bool.self, forKey: .retirerHesitations)) ?? d.retirerHesitations
+        relectureIA = (try? c.decode(Bool.self, forKey: .relectureIA)) ?? d.relectureIA
+        chillSansPointFinal = (try? c.decode(Bool.self, forKey: .chillSansPointFinal)) ?? d.chillSansPointFinal
+        chillAucunPoint = (try? c.decode(Bool.self, forKey: .chillAucunPoint)) ?? d.chillAucunPoint
+        chillMinuscule = (try? c.decode(Bool.self, forKey: .chillMinuscule)) ?? d.chillMinuscule
+        insertionAuto = (try? c.decode(Bool.self, forKey: .insertionAuto)) ?? d.insertionAuto
+        correctionAuto = (try? c.decode(Bool.self, forKey: .correctionAuto)) ?? d.correctionAuto
+        sonsTouches = (try? c.decode(Bool.self, forKey: .sonsTouches)) ?? d.sonsTouches
+        vibrationsTouches = (try? c.decode(Bool.self, forKey: .vibrationsTouches)) ?? d.vibrationsTouches
+        sessionMinutes = (try? c.decode(Int.self, forKey: .sessionMinutes)) ?? d.sessionMinutes
+    }
 }
 
 struct Dictee: Codable, Equatable, Sendable {

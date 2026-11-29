@@ -43,8 +43,17 @@ final class Controleur: ObservableObject {
     // MARK: - Modèle
 
     func preparerModele() async {
+        // Si le chargement précédent a fait fermer l'app, on passe au modèle plus léger.
+        let defauts = UserDefaults.standard
+        if let plante = defauts.string(forKey: "chargementEnCours"), plante == reglages.moteur.rawValue,
+           reglages.moteur == .whisperLarge {
+            reglages.moteur = .whisperTurbo
+            erreur = "Le modèle large-v3 n'a pas pu se charger : je suis passé au modèle turbo. Tu peux réessayer le large dans Réglages."
+        }
         let moteur = reglages.moteur
         if await Transcripteur.shared.estPret(moteur) { return }
+        defauts.set(moteur.rawValue, forKey: "chargementEnCours")
+        defer { defauts.removeObject(forKey: "chargementEnCours") }
         progressionModele = 0
         do {
             try await Transcripteur.shared.preparer(moteur) { p, message in

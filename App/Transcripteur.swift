@@ -32,6 +32,7 @@ actor Transcripteur {
         whisper = nil
         modeleCharge = nil
 
+        Self.supprimerAnciensModeles()
         progression(0, "Téléchargement du modèle")
         let dossier = try await WhisperKit.download(variant: moteur.rawValue, progressCallback: { p in
             progression(p.fractionCompleted * 0.9, "Téléchargement du modèle")
@@ -45,6 +46,17 @@ actor Transcripteur {
         whisper = try await WhisperKit(config)
         modeleCharge = moteur
         progression(1, "Prêt")
+    }
+
+    /// Supprime les modèles téléchargés qui ne servent plus (ancienne version trop lourde…).
+    static func supprimerAnciensModeles() {
+        let gardes = Set(Moteur.allCases.map(\.rawValue))
+        guard let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        let dossier = documents.appendingPathComponent("huggingface/models/argmaxinc/whisperkit-coreml")
+        guard let contenu = try? FileManager.default.contentsOfDirectory(atPath: dossier.path) else { return }
+        for nom in contenu where nom.hasPrefix("openai_") || nom.hasPrefix("distil") {
+            if !gardes.contains(nom) { try? FileManager.default.removeItem(at: dossier.appendingPathComponent(nom)) }
+        }
     }
 
     func estPret(_ moteur: Moteur) -> Bool {
