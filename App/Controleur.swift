@@ -48,6 +48,11 @@ final class Controleur: ObservableObject {
         signaux.ecouter(.arreter) { [weak self] in self?.arreter() }
         signaux.ecouter(.annuler) { [weak self] in self?.annuler() }
         Partage.shared.etat = .inactif
+        // Passage unique à Parakeet (bien plus rapide que Whisper large) pour les installations existantes.
+        if !UserDefaults.standard.bool(forKey: "migrationParakeet") {
+            UserDefaults.standard.set(true, forKey: "migrationParakeet")
+            reglages.moteur = .parakeet
+        }
     }
 
     // MARK: - Modèle
@@ -114,7 +119,7 @@ final class Controleur: ObservableObject {
         morceaux = []
         changerEtat(.enregistrement)
         demarrerPouls()
-        demarrerActivite()
+        if !depuisClavier { demarrerActivite() }
         surveillerPauses()
         if reglages.relectureIA { Relecture.prechauffer(mode: reglages.mode, vocabulaire: reglages.vocabulaire) }
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
@@ -156,7 +161,7 @@ final class Controleur: ObservableObject {
         }
     }
 
-    private var utiliseMorceaux: Bool { reglages.moteur != .apple }
+    private var utiliseMorceaux: Bool { reglages.moteur == .whisperLarge || reglages.moteur == .whisperTurbo }
 
     /// Toutes les 0,3 s : si l'on vient de marquer une pause après au moins 4 s de parole,
     /// le morceau part en transcription sans attendre la fin.

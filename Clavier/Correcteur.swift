@@ -9,23 +9,27 @@ struct Suggestion: Identifiable, Equatable {
     var estAuto = false
 }
 
-/// Suggestions et correction automatique, avec le dictionnaire français d'iOS,
-/// les remplacements de texte de l'utilisateur et le vocabulaire de Parole.
+/// Suggestions et correction automatique : dictionnaire français pondéré par la fréquence
+/// (`Autocorrection`), remplacements de texte de l'utilisateur, vocabulaire de Parole,
+/// et le correcteur d'iOS en garde-fou pour les mots rares mais justes.
 final class Correcteur {
     private let verificateur = UITextChecker()
     private let langue: String
-    var vocabulaire: [String] = []
+    let moteur = Autocorrection()
+    var vocabulaire: [String] = [] { didSet { moteur.ajouterMots(vocabulaire) } }
     var lexique: [(saisie: String, texte: String)] = []
-    var gardes: Set<String> = []
+    var gardes: Set<String> = [] { didSet { moteur.ajouterMots(Array(gardes)) } }
 
     init() {
         let dispo = UITextChecker.availableLanguages
         langue = dispo.first(where: { $0 == "fr_FR" }) ?? dispo.first(where: { $0.hasPrefix("fr") }) ?? "fr_FR"
+        if let url = Bundle.main.url(forResource: "fr", withExtension: "txt") {
+            let moteur = self.moteur
+            DispatchQueue.global(qos: .userInitiated).async { moteur.charger(url) }
+        }
     }
 
-    static func plier(_ s: String) -> String {
-        s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "fr_FR"))
-    }
+    static func plier(_ s: String) -> String { Autocorrection.plier(s) }
 
     /// Le mot en cours de frappe, juste avant le curseur.
     static func motCourant(_ avant: String) -> String {
@@ -43,17 +47,17 @@ final class Correcteur {
         return proposition
     }
 
-    func estConnu(_ mot: String) -> Bool {
+    private func valideSelonIOS(_ mot: String) -> Bool {
         let ns = mot as NSString
         let faute = verificateur.rangeOfMisspelledWord(in: mot, range: NSRange(location: 0, length: ns.length), startingAt: 0, wrap: false, language: langue)
-        return faute.location == NSNotFound || UITextChecker.hasLearnedWord(mot) || gardes.contains(mot.lowercased())
+        return faute.location == NSNotFound
     }
 
     func suggestions(pour mot: String) -> [Suggestion] {
         guard !mot.isEmpty else { return [] }
+        let bas = mot.lowercased()
         let plie = Self.plier(mot)
         var auto: String?
-        var autres: [String] = []
 
         // 1. Remplacements de texte de l'utilisateur (Réglages › Clavier › Remplacement)
         if let r = lexique.first(where: { $0.saisie.caseInsensitiveCompare(mot) == .orderedSame }), r.texte != mot {
@@ -63,21 +67,27 @@ final class Correcteur {
         if auto == nil, let v = vocabulaire.first(where: { Self.plier($0) == plie && $0 != mot && !$0.contains(" ") }) {
             auto = v
         }
-        autres += vocabulaire.filter { Self.plier($0).hasPrefix(plie) && Self.plier($0) != plie }.prefix(2)
-
-        // 3. Dictionnaire
-        let ns = mot as NSString
-        let plage = NSRange(location: 0, length: ns.length)
-        if !estConnu(mot) {
-            let devinettes = verificateur.guesses(forWordRange: plage, in: mot, language: langue) ?? []
-            if auto == nil, mot.count >= 2, let g = devinettes.first {
-                let ecart = MiseEnForme.distance(Self.plier(g), plie)
-                if ecart <= (mot.count <= 3 ? 1 : 2) { auto = casse(g, comme: mot) }
-            }
-            autres += devinettes.prefix(3).map { casse($0, comme: mot) }
+        // 3. Dictionnaire pondéré
+        let protege = gardes.contains(bas) || UITextChecker.hasLearnedWord(mot)
+        let sigle = mot.count > 1 && mot == mot.uppercased()
+        if auto == nil, !protege, !sigle, let c = moteur.correction(bas) {
+            // Un mot rare mais juste (absent de la liste, connu d'iOS) n'est corrigé que pour un accent.
+            let accentSeul = Self.plier(c) == plie
+            if accentSeul || !valideSelonIOS(mot) { auto = casse(c, comme: mot) }
         }
-        autres += (verificateur.completions(forPartialWordRange: plage, in: mot, language: langue) ?? [])
-            .prefix(4).map { casse($0, comme: mot) }
+
+        var autres: [String] = []
+        if moteur.pret {
+            autres += moteur.candidats(bas, nombre: 3)
+                .filter { $0.cout <= Autocorrection.seuil(bas.count) * 1.4 && $0.mot != bas }
+                .map { casse($0.mot, comme: mot) }
+            autres += moteur.completions(bas, nombre: 3).map { casse($0, comme: mot) }
+        } else {
+            let ns = mot as NSString
+            autres += (verificateur.completions(forPartialWordRange: NSRange(location: 0, length: ns.length), in: mot, language: langue) ?? [])
+                .prefix(3).map { casse($0, comme: mot) }
+        }
+        autres += vocabulaire.filter { Self.plier($0).hasPrefix(plie) && Self.plier($0) != plie }.prefix(2)
 
         var vus: Set<String> = [mot]
         var liste = [Suggestion(texte: mot, estOriginal: true)]

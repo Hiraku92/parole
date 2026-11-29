@@ -101,6 +101,11 @@ final class EtatClavier: ObservableObject {
         if [".", ",", "?", "!", ";", ":", ")"].contains(c), let avant = proxy.documentContextBeforeInput,
            avant.hasSuffix(" "), espaceAutomatique {
             proxy.deleteBackward()
+        } else if [".", ",", "?", "!", ";", ":"].contains(c), reglages.correctionAuto,
+                  let auto = suggestions.first(where: \.estAuto) {
+            // La ponctuation valide aussi la correction, comme l'espace.
+            let original = Correcteur.motCourant(proxy.documentContextBeforeInput ?? "")
+            if !original.isEmpty, original != auto.texte { remplacerMotCourant(original, par: auto.texte) }
         }
         espaceAutomatique = false
         proxy.insertText(c)

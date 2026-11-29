@@ -24,6 +24,9 @@ final class Enregistreur: @unchecked Sendable {
 
         let entree = moteur.inputNode
         let formatEntree = entree.outputFormat(forBus: 0)
+        guard formatEntree.sampleRate > 0, formatEntree.channelCount > 0 else {
+            throw NSError(domain: "Parole", code: 1, userInfo: [NSLocalizedDescriptionKey: "Micro indisponible pour le moment."])
+        }
         convertisseur = AVAudioConverter(from: formatEntree, to: format16k)
         entree.removeTap(onBus: 0)
         entree.installTap(onBus: 0, bufferSize: 1024, format: formatEntree) { [weak self] tampon, _ in

@@ -1,4 +1,5 @@
 import AVFoundation
+import FluidAudio
 import Foundation
 import Speech
 import WhisperKit
@@ -20,24 +21,44 @@ actor Transcripteur {
     static let shared = Transcripteur()
 
     private var whisper: WhisperKit?
+    private var parakeet: AsrManager?
     private var modeleCharge: Moteur?
 
-    /// Télécharge (la première fois) puis charge le modèle Whisper choisi.
+    /// Télécharge (la première fois seulement) puis charge le modèle choisi.
     func preparer(_ moteur: Moteur, progression: @escaping @Sendable (Double, String) -> Void) async throws {
-        guard moteur != .apple else {
+        if moteur == .apple {
             try await preparerApple(progression: progression)
             return
         }
-        if modeleCharge == moteur, whisper != nil { return }
+        if estPret(moteur) { return }
         whisper = nil
+        parakeet = nil
         modeleCharge = nil
 
+        if moteur == .parakeet {
+            progression(0.05, "Chargement de Parakeet (téléchargé la première fois, environ 600 Mo)")
+            let modeles = try await AsrModels.downloadAndLoad(version: .ultra)
+            let manager = AsrManager(config: .default)
+            try await manager.loadModels(modeles)
+            parakeet = manager
+            modeleCharge = moteur
+            progression(1, "Prêt")
+            return
+        }
+
         Self.supprimerAnciensModeles()
-        progression(0, "Téléchargement du modèle")
-        let dossier = try await WhisperKit.download(variant: moteur.rawValue, progressCallback: { p in
-            progression(p.fractionCompleted * 0.9, "Téléchargement du modèle")
-        })
-        progression(0.92, "Préparation du modèle (la première fois, ça peut prendre une minute)")
+        let dossier: URL
+        if let local = Self.dossierLocal(moteur) {
+            // Déjà téléchargé : on ne repasse pas par le réseau.
+            dossier = local
+            progression(0.5, "Chargement du modèle")
+        } else {
+            progression(0, "Téléchargement du modèle")
+            dossier = try await WhisperKit.download(variant: moteur.rawValue, progressCallback: { p in
+                progression(p.fractionCompleted * 0.9, "Téléchargement du modèle")
+            })
+            progression(0.92, "Préparation du modèle (la première fois, ça peut prendre une minute)")
+        }
         // Pas de GPU : il est interdit en arrière-plan, et la dictée lancée depuis le clavier
         // se transcrit pendant que l'app est en arrière-plan. Le Neural Engine fait le travail.
         let calcul = ModelComputeOptions(melCompute: .cpuOnly, audioEncoderCompute: .cpuAndNeuralEngine, textDecoderCompute: .cpuAndNeuralEngine)
@@ -48,19 +69,36 @@ actor Transcripteur {
         progression(1, "Prêt")
     }
 
+    private static var dossierModelesWhisper: URL? {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?
+            .appendingPathComponent("huggingface/models/argmaxinc/whisperkit-coreml")
+    }
+
+    /// Dossier du modèle Whisper s'il est déjà complet sur l'iPhone.
+    static func dossierLocal(_ moteur: Moteur) -> URL? {
+        guard let base = dossierModelesWhisper else { return nil }
+        let dossier = base.appendingPathComponent(moteur.rawValue)
+        let fm = FileManager.default
+        let requis = ["AudioEncoder.mlmodelc", "TextDecoder.mlmodelc", "MelSpectrogram.mlmodelc"]
+        return requis.allSatisfy { fm.fileExists(atPath: dossier.appendingPathComponent($0).path) } ? dossier : nil
+    }
+
     /// Supprime les modèles téléchargés qui ne servent plus (ancienne version trop lourde…).
     static func supprimerAnciensModeles() {
         let gardes = Set(Moteur.allCases.map(\.rawValue))
-        guard let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
-        let dossier = documents.appendingPathComponent("huggingface/models/argmaxinc/whisperkit-coreml")
-        guard let contenu = try? FileManager.default.contentsOfDirectory(atPath: dossier.path) else { return }
+        guard let dossier = dossierModelesWhisper,
+              let contenu = try? FileManager.default.contentsOfDirectory(atPath: dossier.path) else { return }
         for nom in contenu where nom.hasPrefix("openai_") || nom.hasPrefix("distil") {
             if !gardes.contains(nom) { try? FileManager.default.removeItem(at: dossier.appendingPathComponent(nom)) }
         }
     }
 
     func estPret(_ moteur: Moteur) -> Bool {
-        moteur == .apple || (modeleCharge == moteur && whisper != nil)
+        switch moteur {
+        case .apple: true
+        case .parakeet: modeleCharge == .parakeet && parakeet != nil
+        default: modeleCharge == moteur && whisper != nil
+        }
     }
 
     func transcrire(_ audio: [Float], fichier: URL?, moteur: Moteur, vocabulaire: [String], contexte: String = "") async throws -> String {
@@ -68,12 +106,16 @@ actor Transcripteur {
         case .apple:
             guard let fichier else { throw ErreurTranscription.appleIndisponible }
             return try await transcrireApple(fichier, vocabulaire: vocabulaire)
+        case .parakeet:
+            if !estPret(.parakeet) { try await preparer(.parakeet) { _, _ in } }
+            guard let parakeet else { throw ErreurTranscription.modeleIndisponible }
+            let resultat = try await parakeet.transcribe(audio)
+            return resultat.text.trimmingCharacters(in: .whitespacesAndNewlines)
         default:
-            if modeleCharge != moteur { try await preparer(moteur) { _, _ in } }
+            if !estPret(moteur) { try await preparer(moteur) { _, _ in } }
             return try await transcrireWhisper(audio, vocabulaire: vocabulaire, contexte: contexte)
         }
     }
-
     // MARK: Whisper
 
     private func transcrireWhisper(_ audio: [Float], vocabulaire: [String], contexte: String) async throws -> String {

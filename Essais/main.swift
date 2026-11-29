@@ -49,5 +49,19 @@ verifier("chill complet",
          MiseEnForme.finaliser("Grave, je passe vers 20 h.", reglages: r, mode: .chill),
          "Grave, je passe vers 20 h")
 
+// Correction automatique du clavier
+let dico = Autocorrection(fichier: URL(fileURLWithPath: "Clavier/Ressources/fr.txt"))
+let cas: [(String, String?)] = [
+    ("bonjoir", "bonjour"), ("etait", "était"), ("jai", "j'ai"), ("cest", "c'est"), ("ca", "ça"),
+    ("aujourdhui", "aujourd'hui"), ("apeller", "appeler"), ("pourqoui", "pourquoi"), ("tres", "très"),
+    ("commetn", "comment"), ("mzrci", "merci"), ("quil", "qu'il"), ("deja", "déjà"), ("vraimznt", "vraiment"),
+    ("maison", nil), ("pourquoi", nil), ("demain", nil), ("ou", nil), ("la", nil),
+]
+let debut = Date()
+for (tape, attendu) in cas {
+    verifier("correction « \(tape) »", dico.correction(tape) ?? "(aucune)", attendu ?? "(aucune)")
+}
+print(String(format: "Temps moyen par mot : %.1f ms", Date().timeIntervalSince(debut) * 1000 / Double(cas.count)))
+
 print(echecs == 0 ? "\nTout est bon." : "\n\(echecs) échec(s).")
 exit(echecs == 0 ? 0 : 1)

@@ -44,6 +44,7 @@ enum ModeEcriture: String, Codable, CaseIterable, Identifiable, Sendable {
 enum Moteur: String, Codable, CaseIterable, Identifiable, Sendable {
     // Seules les versions compressées de large-v3 tiennent dans la mémoire d'un iPhone
     // (liste des modèles pris en charge par Argmax pour les iPhone 15 à 17).
+    case parakeet = "parakeet-ultra"
     case whisperLarge = "openai_whisper-large-v3_947MB"
     case whisperTurbo = "openai_whisper-large-v3-v20240930_626MB"
     case apple = "apple"
@@ -52,7 +53,8 @@ enum Moteur: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var nom: String {
         switch self {
-        case .whisperLarge: "Whisper large-v3 (le plus précis, 947 Mo)"
+        case .parakeet: "Parakeet Ultra (quasi instantané, recommandé)"
+        case .whisperLarge: "Whisper large-v3 (précis mais lent, 947 Mo)"
         case .whisperTurbo: "Whisper large-v3 turbo (plus rapide, 626 Mo)"
         case .apple: "Apple (intégré à iOS)"
         }
@@ -60,7 +62,7 @@ enum Moteur: String, Codable, CaseIterable, Identifiable, Sendable {
 }
 
 struct Reglages: Codable, Equatable, Sendable {
-    var moteur: Moteur = .whisperLarge
+    var moteur: Moteur = .parakeet
     var mode: ModeEcriture = .naturel
     /// Repère « Bonjour … Cordialement » et met en page comme un mail, quel que soit le mode.
     var mailAuto: Bool = true

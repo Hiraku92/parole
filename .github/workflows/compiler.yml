@@ -28,7 +28,7 @@ jobs:
 
       - name: Essais des règles de mise en forme
         run: |
-          swiftc Shared/MiseEnForme.swift Shared/Partage.swift Essais/main.swift -o essais.bin
+          swiftc -O Shared/MiseEnForme.swift Shared/Partage.swift Clavier/Autocorrection.swift Essais/main.swift -o essais.bin
           ./essais.bin
 
       - name: Générer le projet Xcode

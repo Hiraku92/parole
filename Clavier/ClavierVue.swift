@@ -99,7 +99,7 @@ struct ToucheVue: View {
             if speciale { return appuyee ? palette.specialeAppuyee : palette.toucheSpeciale }
             return appuyee && !aBulle ? palette.toucheAppuyee : palette.touche
         }()
-        RoundedRectangle(cornerRadius: 8.5, style: .continuous)
+        RoundedRectangle(cornerRadius: 7, style: .continuous)
             .fill(fond)
             .shadow(color: palette.ombre, radius: 0, x: 0, y: 1)
             .overlay { libelle }
@@ -123,31 +123,31 @@ struct ToucheVue: View {
         switch touche.action {
         case .caractere(let c):
             Text(etat.plan == .lettres && etat.maj != .non ? c.uppercased() : c)
-                .font(.system(size: etat.plan == .lettres ? 24 : 22, weight: .regular))
+                .font(.system(size: etat.plan == .lettres ? 22.5 : 21, weight: .regular))
                 .foregroundStyle(palette.texte)
-                .offset(y: etat.plan == .lettres && etat.maj == .non ? -1.5 : 0)
+                .offset(y: etat.plan == .lettres && etat.maj == .non ? -1 : 0)
         case .maj:
             Image(systemName: etat.maj == .verrou ? "capslock.fill" : etat.maj == .oui ? "shift.fill" : "shift")
-                .font(.system(size: 18, weight: .medium)).foregroundStyle(palette.texte)
+                .font(.system(size: 16, weight: .regular)).foregroundStyle(palette.texte)
         case .effacer:
             Image(systemName: etat.pressees.contains(touche.id) ? "delete.left.fill" : "delete.left")
-                .font(.system(size: 19, weight: .regular)).foregroundStyle(palette.texte)
+                .font(.system(size: 16.5, weight: .regular)).foregroundStyle(palette.texte)
         case .espace:
-            Text(etat.pressees.contains("curseur") ? "" : "espace").font(.system(size: 16)).foregroundStyle(palette.texte)
+            Text(etat.pressees.contains("curseur") ? "" : "espace").font(.system(size: 15)).foregroundStyle(palette.texte)
         case .retour:
             if etat.retour.texte == "retour" {
-                Image(systemName: "return").font(.system(size: 18)).foregroundStyle(palette.texte)
+                Image(systemName: "return").font(.system(size: 16)).foregroundStyle(palette.texte)
             } else {
-                Text(etat.retour.texte).font(.system(size: 16))
+                Text(etat.retour.texte).font(.system(size: 15))
                     .foregroundStyle(etat.retour.bleu ? .white : palette.texte)
             }
         case .plan(let p):
-            Text(p == .lettres ? "ABC" : p == .chiffres ? "123" : "#+=").font(.system(size: 16)).foregroundStyle(palette.texte)
+            Text(p == .lettres ? "ABC" : p == .chiffres ? "123" : "#+=").font(.system(size: 15)).foregroundStyle(palette.texte)
         case .globe:
-            Image(systemName: "globe").font(.system(size: 18)).foregroundStyle(palette.texte)
+            Image(systemName: "globe").font(.system(size: 16)).foregroundStyle(palette.texte)
         case .micro:
             Image(systemName: etat.etatDictee == .enregistrement ? "stop.fill" : "mic")
-                .font(.system(size: 18)).foregroundStyle(etat.etatDictee == .enregistrement ? .red : palette.texte)
+                .font(.system(size: 16)).foregroundStyle(etat.etatDictee == .enregistrement ? .red : palette.texte)
         }
     }
 }
@@ -166,7 +166,7 @@ struct BullesVue: View {
                     let hauteur = cadre.height * 1.15
                     let x = min(max(cadre.midX - largeur / 2, 1), geo.size.width - largeur - 1)
                     Text(etat.plan == .lettres && etat.maj != .non ? c.uppercased() : c)
-                        .font(.system(size: 36))
+                        .font(.system(size: 32))
                         .foregroundStyle(palette.texte)
                         .frame(width: largeur, height: hauteur)
                         .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(palette.bulle)
@@ -179,7 +179,7 @@ struct BullesVue: View {
                     HStack(spacing: 0) {
                         ForEach(Array(v.options.enumerated()), id: \.offset) { i, option in
                             Text(option)
-                                .font(.system(size: 26))
+                                .font(.system(size: 23))
                                 .foregroundStyle(i == v.choix ? .white : palette.texte)
                                 .frame(width: cadre.width, height: cadre.height + 4)
                                 .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(i == v.choix ? palette.bleu : .clear))
@@ -266,7 +266,7 @@ struct BarreVue: View {
                 if i > 0 { Rectangle().fill(palette.separateur).frame(width: 1, height: 22) }
                 Button { etat.choisirSuggestion(s) } label: {
                     Text(s.estOriginal ? "« \(s.texte) »" : s.texte)
-                        .font(.system(size: 16, weight: s.estAuto ? .semibold : .regular))
+                        .font(.system(size: 15.5, weight: s.estAuto ? .medium : .regular))
                         .lineLimit(1).minimumScaleFactor(0.7)
                         .foregroundStyle(palette.texte)
                         .frame(maxWidth: .infinity).frame(height: 34)
