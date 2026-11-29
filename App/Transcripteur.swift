@@ -109,8 +109,9 @@ actor Transcripteur {
         case .parakeet:
             if !estPret(.parakeet) { try await preparer(.parakeet) { _, _ in } }
             guard let parakeet else { throw ErreurTranscription.modeleIndisponible }
-            let resultat = try await parakeet.transcribe(audio)
-            return resultat.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            var etat = TdtDecoderState.make()
+            let resultat = try await parakeet.transcribe(audio, decoderState: &etat, language: .french)
+            return resultat.text.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
         default:
             if !estPret(moteur) { try await preparer(moteur) { _, _ in } }
             return try await transcrireWhisper(audio, vocabulaire: vocabulaire, contexte: contexte)
