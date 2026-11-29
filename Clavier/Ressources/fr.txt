@@ -394,7 +394,6 @@ mari	72921
 donne	72911
 fin	72794
 croire	72465
-mme	72376
 aura	72059
 gros	71871
 boulot	71509
@@ -1638,7 +1637,6 @@ formidable	13561
 pause	13561
 identité	13533
 campagne	13525
-lee	13517
 auraient	13503
 couper	13503
 mark	13454
@@ -1880,7 +1878,6 @@ paradis	11483
 émission	11481
 lance	11465
 nettoyer	11460
-file	11438
 dimanche	11436
 agréable	11428
 plans	11415
@@ -2851,7 +2848,6 @@ concentrer	6921
 engager	6919
 singe	6917
 colle	6904
-ooh	6903
 assistant	6896
 fallu	6894
 mm	6893
@@ -4471,7 +4467,6 @@ poignée	4005
 reviennent	4005
 gloria	4001
 nelson	4000
-aah	3997
 vodka	3997
 roue	3997
 oblige	3994
@@ -4762,7 +4757,6 @@ salauds	3714
 putes	3712
 clara	3710
 pleins	3710
-come	3709
 personnages	3708
 péchés	3708
 fascinant	3707
@@ -4914,7 +4908,6 @@ vise	3579
 merdé	3577
 mafia	3577
 assiette	3575
-finn	3575
 demanderai	3574
 kit	3572
 capables	3572
@@ -5729,7 +5722,6 @@ laser	2955
 flipper	2955
 katherine	2955
 amateur	2954
-jen	2953
 serpents	2952
 garcia	2951
 élite	2951
@@ -5994,7 +5986,6 @@ paniqué	2802
 poète	2802
 licence	2802
 sauvés	2800
-col	2800
 titres	2800
 verrais	2799
 chan	2798
@@ -6450,7 +6441,6 @@ sembler	2528
 journées	2528
 char	2528
 tire-toi	2527
-home	2526
 électronique	2524
 richie	2524
 collé	2524
@@ -6689,7 +6679,6 @@ sécurisé	2412
 coca	2412
 utilises	2412
 béton	2412
-tess	2412
 tables	2411
 cachés	2410
 retournée	2410
@@ -6807,7 +6796,6 @@ rêvais	2353
 pétasse	2353
 braquage	2353
 chinoise	2353
-see	2353
 piges	2352
 lci	2352
 lester	2352
@@ -6936,9 +6924,7 @@ naître	2304
 exceptionnel	2303
 rude	2303
 développé	2303
-dee	2302
 fonctionné	2302
-bones	2301
 traquer	2300
 samuel	2300
 teresa	2300
@@ -7198,7 +7184,6 @@ enregistrements	2202
 habituel	2201
 musicale	2201
 claires	2201
-ohh	2200
 finissons-en	2200
 retrouvés	2200
 épouses	2199
@@ -8079,7 +8064,6 @@ obligation	1886
 encaisser	1886
 perspective	1886
 optimiste	1886
-moon	1885
 mate	1885
 tomates	1885
 cogner	1885
@@ -8485,7 +8469,6 @@ appuyez	1759
 prendrez	1758
 phrases	1758
 britanniques	1758
-jai	1758
 aviez-vous	1758
 canyon	1756
 lori	1756
@@ -8821,7 +8804,6 @@ emmène-moi	1663
 endurer	1662
 souhaits	1661
 intrusion	1661
-ahh	1661
 rejeter	1660
 prisonnière	1660
 arrangera	1660
@@ -9867,7 +9849,6 @@ andouille	1408
 intact	1408
 grands-parents	1408
 centres	1407
-parceque	1407
 finirai	1407
 chocolats	1407
 contactez	1407
@@ -9988,7 +9969,6 @@ lèche	1384
 voiles	1384
 hautes	1384
 tombez	1383
-cest	1383
 déjeune	1383
 criez	1383
 santiago	1383
@@ -10444,7 +10424,6 @@ ruisseau	1297
 réjouis	1296
 plaies	1296
 numérique	1296
-cass	1296
 filtre	1296
 écrirai	1296
 travailleur	1296
@@ -10748,14 +10727,12 @@ dolly	1244
 rassure	1244
 poignets	1244
 il-te-plaît	1244
-iii	1243
 bénis	1243
 ratée	1243
 perquisition	1243
 columbia	1243
 hacker	1243
 plâtre	1243
-been	1243
 reconnaissants	1242
 évadé	1242
 vargas	1242
@@ -10940,7 +10917,6 @@ démarré	1214
 hodgins	1214
 butler	1214
 nausée	1214
-files	1214
 repousse	1214
 petit-déj	1213
 casting	1213
@@ -11018,7 +10994,6 @@ soja	1201
 demoiselles	1201
 réessayer	1201
 changée	1200
-tell	1200
 délivrer	1200
 jupiter	1200
 perroquet	1199
@@ -11525,7 +11500,6 @@ totalité	1127
 ignorons	1127
 virés	1127
 knight	1126
-quelquechose	1126
 vient-il	1126
 our	1126
 doses	1126
@@ -12232,7 +12206,6 @@ playboy	1033
 décors	1033
 admiration	1033
 garant	1033
-too	1033
 sculpture	1033
 scooter	1033
 tarde	1032
@@ -12549,7 +12522,6 @@ remboursé	995
 nourrice	994
 organique	994
 brusquement	994
-pass	994
 jose	994
 pédophile	994
 étés	994
@@ -12645,7 +12617,6 @@ dwayne	986
 mûr	985
 spécialistes	985
 tronc	985
-mare	985
 barbares	984
 crapule	984
 biche	984
@@ -12692,7 +12663,6 @@ alvarez	979
 ridiculiser	979
 blindé	979
 rassemblez	979
-bass	979
 déni	978
 puissantes	978
 souterrain	978
@@ -12752,7 +12722,6 @@ coffrer	973
 aspire	973
 tournure	973
 séparent	973
-saloon	972
 préparatifs	972
 snow	972
 candidate	972
@@ -13049,7 +13018,6 @@ foutues	942
 olympique	942
 seo	941
 apprenant	941
-crisse	941
 valve	941
 blonds	940
 grossière	940
@@ -13080,7 +13048,6 @@ laurent	938
 mabel	938
 sushi	938
 pêre	938
-appeller	938
 aires	937
 branle	937
 biologiques	937
@@ -13173,7 +13140,6 @@ hallucine	928
 ressemblant	928
 fargo	928
 écrouler	928
-tai	928
 dobbs	928
 insultant	928
 clochette	927
@@ -13585,7 +13551,6 @@ carolyn	885
 actualité	885
 prospère	885
 échappent	885
-serrez	885
 senior	885
 assures	885
 remontent	885
@@ -13852,7 +13817,6 @@ rand	859
 entourent	859
 orgie	858
 riggs	858
-caser	858
 tensions	858
 wild	858
 clint	858
@@ -14600,7 +14564,6 @@ swan	790
 réfléchis-y	790
 salem	790
 distinction	790
-mourrir	789
 forrest	789
 user	789
 roscoe	789
@@ -15136,7 +15099,6 @@ underwood	745
 acceptons	744
 racistes	744
 ramenez-moi	744
-brass	744
 prenez-moi	744
 gone	744
 arnie	744
@@ -15424,7 +15386,6 @@ insistes	721
 zizi	721
 intervenu	721
 conduirai	721
-débarasser	721
 berry	721
 mossad	721
 tourbillon	721
@@ -15787,7 +15748,6 @@ carrières	697
 bougre	697
 isolés	697
 goûtez	697
-appellé	697
 great	697
 caprice	697
 barlow	697
@@ -15828,7 +15788,6 @@ singapour	695
 désintoxication	694
 racontais	694
 mémorial	694
-jaime	694
 davey	694
 adapte	694
 glacial	694
@@ -15906,7 +15865,6 @@ buchanan	688
 sportive	688
 magnez-vous	688
 mettez-moi	688
-humm	688
 mourait	688
 imposé	688
 lointaine	688
@@ -15940,7 +15898,6 @@ mécontent	686
 izzie	686
 égoïstes	686
 maroc	686
-apparement	686
 coran	686
 wilkes	686
 shay	686
@@ -16594,7 +16551,6 @@ gare-toi	645
 pol	645
 procuration	644
 réputé	644
-mess	644
 aveuglé	644
 intellectuelle	644
 capt	644
@@ -16843,7 +16799,6 @@ fong	630
 calmant	630
 arctique	630
 sautent	630
-inn	630
 ouvrait	630
 oakland	630
 étincelles	630
@@ -17315,7 +17270,6 @@ guides	604
 fassions	604
 observations	604
 profitent	604
-soufre	604
 facultés	604
 liverpool	604
 cortège	604
@@ -17450,7 +17404,6 @@ excréments	596
 ringo	596
 bambou	596
 enlèvent	596
-cannon	596
 conçus	596
 procuré	596
 prouverai	596
@@ -18367,7 +18320,6 @@ pâtée	550
 abomination	550
 enlèvements	550
 panthère	550
-hoo	550
 driscoll	550
 inc	550
 plateaux	550
@@ -18425,7 +18377,6 @@ caleçons	547
 victorieux	547
 louisa	547
 rencontreras	547
-oooh	547
 résistants	547
 meures	547
 joanie	547
@@ -19032,7 +18983,6 @@ reliée	520
 prévenant	520
 kristin	520
 adorerai	520
-carr	520
 décide-toi	520
 bougera	520
 anthrax	520
@@ -19710,7 +19660,6 @@ vocales	492
 chameaux	492
 vapeurs	492
 fuji	492
-doo	492
 battais	492
 muller	492
 ue	492
@@ -19795,7 +19744,6 @@ regardés	489
 empêchée	489
 bouscule	489
 kylie	489
-aa	489
 cocon	489
 fréquentations	489
 rappeur	489
@@ -20000,7 +19948,6 @@ attila	480
 angoisses	480
 ovules	480
 alpes	480
-soon	480
 assied-toi	480
 replie	480
 repartis	480
@@ -20128,7 +20075,6 @@ insinuer	475
 hypothermie	475
 notoire	475
 cy	475
-tee	475
 enlèvera	475
 poivrot	475
 forest	475
@@ -20176,7 +20122,6 @@ ennuyait	474
 keating	474
 rappelles-tu	474
 tru	474
-lai	474
 sayid	474
 taggart	474
 vapes	473
@@ -20972,7 +20917,6 @@ audit	444
 vaine	444
 destinées	444
 dioxyde	444
-mann	444
 couperai	444
 déterminés	444
 offshore	444
@@ -21096,7 +21040,6 @@ péniche	440
 jagger	440
 chargées	440
 caprica	440
-appellez	440
 canettes	440
 exploité	440
 pourparlers	440
@@ -21287,7 +21230,6 @@ mariez	434
 goodwin	434
 impuissante	434
 wiley	434
-dinner	434
 réflexions	434
 polonaise	434
 suis-le	434
@@ -21396,7 +21338,6 @@ payne	431
 incendié	431
 braquages	431
 indécis	431
-uhh	431
 babysitter	431
 comptiez	431
 tresses	430
@@ -21487,7 +21428,6 @@ tiers-monde	428
 ogive	428
 paon	428
 piquent	428
-done	428
 dirigera	428
 détiennent	427
 hattie	427
@@ -21685,7 +21625,6 @@ continuais	421
 indicatif	421
 sonder	421
 carlyle	421
-starr	421
 accrochage	421
 productif	421
 lave-toi	421
@@ -21818,7 +21757,6 @@ alphabétique	417
 yakuzas	417
 exécutée	417
 génère	417
-ruses	417
 conjoint	417
 notoriété	417
 waldo	417
@@ -21921,7 +21859,6 @@ controverse	414
 fergus	414
 maui	414
 voyageait	414
-alexx	414
 gao	414
 erich	414
 rallonge	414
@@ -21993,7 +21930,6 @@ essayage	412
 lakers	412
 exigeante	412
 connaîtras	412
-sil	412
 rafraîchissant	412
 renne	412
 keaton	412
@@ -22403,7 +22339,6 @@ améliorations	400
 damas	400
 trempés	400
 hadley	400
-mmmm	400
 demandez-leur	400
 altéré	400
 délia	400
@@ -22579,7 +22514,6 @@ conroy	395
 expier	395
 lavie	395
 highway	395
-ros	395
 chopin	395
 wick	394
 adéquate	394
@@ -23157,7 +23091,6 @@ prendraient	379
 sparky	379
 chihuahua	379
 démolis	379
-marriage	379
 prolongé	379
 savait-il	379
 atkins	379
@@ -23240,7 +23173,6 @@ partaient	377
 nouille	377
 agrafeuse	377
 présentant	377
-dany	377
 altman	377
 terrorisée	377
 délivrance	377
@@ -23763,7 +23695,6 @@ bulldozer	364
 beuverie	364
 plis	364
 fellation	364
-yoo	364
 solidaires	364
 flambant	364
 prieur	364
@@ -23866,7 +23797,6 @@ stuff	362
 joffrey	362
 exorciste	362
 frida	362
-poisons	362
 moments-là	362
 sortez-la	362
 épargnez	362
@@ -23987,7 +23917,6 @@ chelou	359
 assignée	359
 réapparaître	359
 watanabe	359
-évidement	359
 bane	359
 isobel	359
 asperges	358
@@ -24033,7 +23962,6 @@ intérieurement	358
 irrité	358
 murph	358
 répondrais	358
-bone	357
 aveugler	357
 chiche	357
 guantanamo	357
@@ -24575,7 +24503,6 @@ constructeurs	344
 obéissant	344
 pak	344
 glock	344
-wee	344
 lucidité	344
 chimiothérapie	344
 watergate	344
@@ -24806,7 +24733,6 @@ their	339
 donneraient	338
 posez-la	338
 rom	338
-traffic	338
 habitée	338
 imper	338
 molina	338
@@ -24827,7 +24753,6 @@ baylor	338
 blind	338
 yasir	338
 enseignent	338
-pillules	338
 coutures	338
 hostie	338
 accumuler	338
@@ -24931,7 +24856,6 @@ positivement	335
 plantations	335
 antéchrist	335
 quahog	335
-vile	335
 néfaste	335
 disposés	335
 garvey	335
@@ -25042,7 +24966,6 @@ antidouleurs	333
 analystes	333
 sculpté	333
 vecteur	333
-mm-hm	333
 charismatique	333
 connaîtrez	333
 gravée	333
@@ -25670,7 +25593,6 @@ marlin	319
 connelly	319
 réceptions	319
 sprint	319
-voss	319
 pisses	319
 stackhouse	319
 folklore	319
@@ -25946,7 +25868,6 @@ groupies	314
 tyra	314
 résulte	314
 mobiliser	314
-platt	314
 siegel	314
 saxophone	314
 pètes	314
@@ -26151,7 +26072,6 @@ revérifier	310
 ailier	310
 nouveautés	310
 guillermo	310
-gregg	310
 roxie	310
 émane	310
 humilie	310
@@ -26258,7 +26178,6 @@ invraisemblable	307
 mass	307
 rappellerais	307
 doublez	307
-collin	307
 régénérer	307
 dérivés	307
 voulut	307
@@ -26359,7 +26278,6 @@ condé	305
 attachez-le	305
 exhumer	305
 new-yorkaise	305
-ass	305
 manivelle	305
 remparts	305
 superficielles	305
@@ -26482,7 +26400,6 @@ minime	303
 confirmés	303
 rembobine	303
 maîtrises	303
-ls	303
 fantasmer	303
 vrombissement	303
 pendent	303
@@ -26491,7 +26408,6 @@ aperçus	303
 renoncerai	303
 nyborg	303
 flocon	303
-suffisament	303
 roddy	303
 caste	303
 vice-roi	303
@@ -26522,7 +26438,6 @@ décampe	302
 jansen	302
 rétrécir	302
 autochtones	302
-shériff	302
 parée	302
 gravure	302
 exécutez	302
@@ -26804,7 +26719,6 @@ mariait	297
 vestiges	297
 marquent	297
 lobos	297
-dona	296
 angine	296
 rattrapée	296
 homme-là	296
@@ -26845,7 +26759,6 @@ exceptionnelles	296
 contrôlais	296
 illuminer	296
 accumulent	296
-apelle	296
 bonnement	296
 helsing	296
 rolf	296
@@ -26892,7 +26805,6 @@ interrompus	295
 dérivation	295
 lucio	295
 pilot	295
-appelerai	295
 hindous	295
 sauces	295
 discernement	295
@@ -27007,7 +26919,6 @@ croque-mitaine	293
 continuation	293
 timidité	293
 haché	293
-jetais	293
 quaterback	293
 survient	293
 nuggets	293
@@ -27110,7 +27021,6 @@ collectionneurs	291
 suffisantes	291
 piétine	291
 bennie	291
-meet	291
 marti	291
 écosystème	291
 pointés	291
@@ -27252,7 +27162,6 @@ côtelette	289
 vitrines	289
 scripts	289
 indiscrétion	289
-cheers	289
 précipice	289
 formait	289
 jimmie	288
@@ -28294,7 +28203,6 @@ nuageux	271
 frêne	271
 rends-tu	271
 rouvert	271
-mmm-hmm	271
 assommée	271
 punitions	271
 identifiez	270
@@ -28319,7 +28227,6 @@ regardez-nous	270
 louable	270
 diras-tu	270
 passèrent	270
-halley	270
 chiennes	270
 redécorer	270
 mouna	270
@@ -28336,7 +28243,6 @@ grillées	270
 tuiez	270
 chercheuse	270
 intestinale	270
-quil	270
 attendes	270
 assassinées	270
 croître	270
@@ -28403,7 +28309,6 @@ rafraîchissement	269
 larbins	269
 rattrapent	269
 nettoyait	269
-tod	269
 esquivé	269
 pace	269
 stature	269
@@ -28465,7 +28370,6 @@ hyène	268
 désastres	268
 accompagnement	268
 carmel	268
-rappeller	268
 demandées	268
 perfectionniste	268
 maitenant	268
@@ -28486,11 +28390,9 @@ calvitie	267
 violations	267
 bla-bla	267
 régulières	267
-gross	267
 nomade	267
 rajeunit	267
 décidais	267
-garry	267
 malfrat	267
 couve	267
 naïveté	267
@@ -28515,7 +28417,6 @@ invaincu	267
 estjuste	267
 rétracter	267
 mites	267
-jenn	267
 woodhouse	267
 poilus	267
 brasse	267
@@ -28585,7 +28486,6 @@ bein	266
 rebondit	266
 girardi	266
 gram	266
-rapelle	266
 dulcinée	266
 aurez-vous	266
 paralysant	266
@@ -28700,7 +28600,6 @@ restions	264
 adoreraient	264
 chaste	264
 buvaient	264
-serrait	264
 fermant	264
 enfoncée	264
 bouchers	264
@@ -29177,7 +29076,6 @@ taub	257
 fervent	257
 inviterais	257
 presto	257
-onn	256
 renouvellement	256
 aki	256
 perroquets	256
@@ -29239,7 +29137,6 @@ seals	256
 connaîtrai	256
 bannerman	256
 progressiste	256
-mm-hmmm	256
 pulvérisé	256
 ap	256
 pointait	256
@@ -29327,7 +29224,6 @@ impressionnes	254
 summum	254
 aimées	254
 vains	254
-doors	254
 vinyle	254
 crasher	254
 absenté	254
@@ -29471,7 +29367,6 @@ divins	252
 melrose	252
 krueger	252
 briefé	252
-wil	252
 enclenche	252
 attendiez-vous	252
 gourmet	252
@@ -29746,7 +29641,6 @@ intergalactique	248
 infrastructures	248
 kinsey	248
 horrifié	248
-holy	248
 hâter	248
 bagarreur	248
 inertie	248
@@ -29816,7 +29710,6 @@ astres	247
 enverrez	247
 vizir	247
 embêtent	247
-barr	247
 ouvertures	247
 lap	247
 veaux	247
@@ -30129,7 +30022,6 @@ compares	242
 danoise	242
 judi	242
 tupper	242
-aron	242
 gastronomique	242
 fonces	242
 courroie	242
@@ -30929,7 +30821,6 @@ pense-tu	231
 fouillait	231
 inca	231
 grazie	231
-housse	231
 pensionnaire	231
 décompose	231
 couturier	231
@@ -31007,7 +30898,6 @@ déshonorer	231
 neurochirurgie	231
 conti	231
 anciennement	231
-impressionant	231
 châtelain	230
 tweed	230
 tone	230
@@ -31390,7 +31280,6 @@ bb	225
 lèche-bottes	225
 chimères	225
 brûlerai	225
-goo	225
 voltron	225
 ignorions	225
 warden	225
@@ -32153,7 +32042,6 @@ tribbiani	216
 lient	216
 préfèrerait	216
 angulaire	216
-marrier	216
 orque	216
 wonderful	216
 systématique	216
@@ -32279,7 +32167,6 @@ déchaînés	214
 huis	214
 narcissisme	214
 natif	214
-lissa	214
 hlm	214
 télékinésie	214
 routeur	214
@@ -32346,7 +32233,6 @@ pied-de-biche	213
 spirituelles	213
 physiciens	213
 ballot	213
-quon	213
 gente	213
 renzo	213
 échapperez	213
@@ -32401,7 +32287,6 @@ lemieux	213
 arcs-en-ciel	213
 poto	213
 rattrapez-le	213
-lok	213
 mcgarry	213
 ashby	213
 ophelia	213
@@ -32585,7 +32470,6 @@ avisera	211
 humvee	211
 postier	211
 donneuse	211
-puise	211
 considérations	211
 aryen	211
 rentraient	211
@@ -32642,7 +32526,6 @@ injustifiée	210
 habillait	210
 dureté	210
 bp	210
-parris	210
 stimulants	210
 écrasez	210
 gim	210
@@ -32682,7 +32565,6 @@ racolage	210
 katana	210
 ramassent	210
 rejoignes	210
-embarassant	210
 stinson	210
 takezo	210
 mojito	210
@@ -32718,7 +32600,6 @@ nugent	209
 opus	209
 orienté	209
 étroites	209
-litt	209
 planétarium	209
 brûlaient	209
 pieuse	209
@@ -32873,7 +32754,6 @@ désespérant	208
 autorisant	208
 forcées	208
 ovide	208
-leena	208
 entretenue	208
 shaz	208
 tap	208
@@ -33128,7 +33008,6 @@ oncologue	205
 honoraire	205
 hématocrite	205
 centré	205
-lle	205
 rejeton	205
 arch	205
 zoltan	205
@@ -33456,7 +33335,6 @@ hubot	201
 nominations	201
 caribou	201
 ems	201
-nanna	201
 gordy	201
 tough	201
 birds	201
@@ -33673,7 +33551,6 @@ tiercé	199
 arriéré	199
 rochefort	199
 dmitry	199
-apart	199
 costards	199
 paysagiste	199
 faa	199
@@ -33733,7 +33610,6 @@ mange-le	199
 scarabées	199
 passeraient	199
 souhaiterai	199
-boon	199
 vautrer	198
 ayako	198
 destroyers	198
@@ -33773,10 +33649,8 @@ méticuleusement	198
 snowden	198
 someday	198
 contre-attaquer	198
-both	198
 avaries	198
 rodrigue	198
-erinn	198
 galaxy	198
 dressés	198
 fiche-lui	198
@@ -33887,7 +33761,6 @@ cuver	197
 enferment	197
 irena	197
 frisés	197
-criss	197
 métrage	197
 hull	197
 norbert	197
@@ -33912,7 +33785,6 @@ envoyez-la	197
 trafics	197
 abysse	197
 centième	197
-sony	197
 fenner	197
 distrayant	197
 newcastle	197
@@ -33927,7 +33799,6 @@ pathologiste	197
 planque-toi	197
 ascenceur	197
 juristes	197
-mott	197
 injure	197
 voyageons	197
 zara	197
@@ -34261,7 +34132,6 @@ charries	193
 impopulaire	193
 éclaire-moi	193
 inculpés	193
-cartoon	193
 traduits	193
 bells	193
 henshaw	193
@@ -34426,7 +34296,6 @@ voiler	192
 mandchourie	192
 dice	192
 désiriez	192
-budd	192
 notables	192
 confions	192
 étirements	192
@@ -34452,7 +34321,6 @@ affligé	192
 palanquin	192
 agissait-il	192
 deniz	192
-cooke	192
 faisaient-ils	192
 veut-on	192
 régnera	192
@@ -34820,7 +34688,6 @@ pocket	188
 hétérosexuel	188
 rameniez	188
 reconnaîtrai	188
-mourrant	188
 coacher	188
 yorkais	188
 imposante	188
@@ -35074,7 +34941,6 @@ voltage	186
 hurles	186
 bondit	186
 dominus	186
-carie	186
 évêques	186
 réchaud	186
 controversée	186
@@ -35225,7 +35091,6 @@ sondé	184
 sweetie	184
 gratte-papier	184
 nikola	184
-appellait	184
 lave-linge	184
 bibliques	184
 fauteur	184
@@ -35294,7 +35159,6 @@ coriandre	184
 ressortira	184
 entrevues	184
 coudonc	184
-prennez	184
 majuscules	184
 hondo	184
 inculpations	184
@@ -35434,7 +35298,6 @@ amazing	182
 protégerais	182
 seema	182
 tyrolienne	182
-ammené	182
 modem	182
 rambarde	182
 scope	182
@@ -35463,7 +35326,6 @@ slaughter	182
 hickman	182
 dénommée	182
 fricote	182
-umm	182
 pondent	182
 amuse-gueules	182
 hypnotiseur	182
@@ -35499,7 +35361,6 @@ ménélas	182
 compilation	182
 colonisation	182
 enseveli	182
-pillule	182
 baiserai	182
 started	182
 absous	182
@@ -35520,7 +35381,6 @@ frottis	182
 crest	182
 morveuse	181
 communiqués	181
-bom	181
 bretons	181
 désordonné	181
 lnstitut	181
@@ -35737,7 +35597,6 @@ crémeux	180
 kaye	180
 ferg	180
 argos	180
-marrié	180
 étudiés	180
 boiras	180
 pasquale	180
@@ -35812,7 +35671,6 @@ chewie	179
 provoqués	179
 lenteur	179
 esquisse	179
-baal	179
 pe	179
 sumac	179
 omc	179
@@ -36069,7 +35927,6 @@ huns	177
 provincial	177
 picture	177
 reformule	177
-courrir	177
 katsuragi	177
 tuons-le	177
 éboulement	177
@@ -36273,7 +36130,6 @@ aspirants	175
 dépérir	175
 bonniche	175
 thèbes	175
-arête	175
 exigeants	175
 kenshin	175
 fouets	175
@@ -36294,7 +36150,6 @@ billion	175
 bricolé	175
 helm	175
 habite-t-il	175
-daccord	175
 tambourin	175
 disjoncter	175
 dopage	175
@@ -36346,7 +36201,6 @@ astra	174
 flatteuse	174
 auto-destruction	174
 stationner	174
-mall	174
 concilier	174
 bixby	174
 validité	174
@@ -36382,7 +36236,6 @@ ventres	174
 éclatait	174
 tourna	174
 mue	174
-alo	174
 roxane	174
 ornements	174
 babouins	174
@@ -36516,7 +36369,6 @@ lancerai	173
 loutres	173
 surnommait	173
 irréguliers	173
-elie	173
 marierait	173
 quantum	173
 hollywoodien	173
@@ -36748,7 +36600,6 @@ abondamment	171
 yeol	171
 flaherty	171
 évasif	171
-darin	171
 médicinales	171
 fiancées	171
 verge	171
@@ -37652,7 +37503,6 @@ avisés	164
 heston	164
 survenir	164
 distinctif	164
-colloc	164
 chez-soi	164
 appelait-elle	164
 jéricho	164
@@ -37689,7 +37539,6 @@ mazette	164
 croustillants	164
 péniblement	164
 calmerai	164
-bonn	164
 confiés	164
 yume	164
 turbines	164
@@ -37793,7 +37642,6 @@ enfuies	163
 retournées	163
 konstantin	163
 détesterai	163
-butter	163
 renoncent	163
 papaye	163
 dissert	163
@@ -37941,7 +37789,6 @@ rouage	162
 kingsbridge	162
 conduises	162
 catins	162
-finallement	162
 theta	162
 cicero	162
 hyatt	162
@@ -38103,7 +37950,6 @@ croûtons	161
 tchaeok	161
 prodiges	161
 ramène-les	161
-bitte	160
 montero	160
 décollent	160
 croquant	160
@@ -38288,7 +38134,6 @@ frôler	159
 assistait	159
 hay	159
 destructeurs	159
-robb	159
 esquisses	159
 éloignera	159
 leann	159
@@ -38305,7 +38150,6 @@ dépassées	159
 puez	159
 placez-vous	159
 sois-en	159
-jetter	159
 cragen	159
 jésuites	159
 raccompagnes	159
@@ -38591,7 +38435,6 @@ cicatrise	157
 jean-françois	157
 portman	157
 lompoc	157
-homes	157
 rencontrions	157
 fréquentée	157
 rattrape-le	157
@@ -38677,7 +38520,6 @@ udon	156
 huttes	156
 suis-tu	156
 sru	156
-pille	156
 lucarne	156
 nec	156
 ts	156
@@ -38751,7 +38593,6 @@ mont-de-piété	155
 croisera	155
 tourniquet	155
 peppone	155
-bale	155
 étendait	155
 musc	155
 aragon	155
@@ -38773,11 +38614,9 @@ clegg	155
 arracherais	155
 ajoutera	155
 niet	155
-ammener	155
 indiquerait	155
 téter	155
 ardeurs	155
-zo	155
 odell	155
 gnomes	155
 ardue	155
@@ -38815,7 +38654,6 @@ mentirais-je	155
 déjeunez	155
 suspicieuse	155
 abysses	155
-casé	155
 obéis-moi	155
 snot	155
 autodétruira	155
@@ -38826,7 +38664,6 @@ métamorphes	155
 sert-il	155
 carthage	155
 traînera	155
-butt	155
 atom	155
 sourie	155
 immatriculé	155
@@ -39161,7 +38998,6 @@ fractions	153
 freda	153
 margherita	153
 tortilla	153
-ema	153
 harcourt	153
 boniche	153
 entravé	153
@@ -39224,7 +39060,6 @@ oranger	152
 ryûsuke	152
 électeur	152
 indomptable	152
-dogg	152
 baïonnettes	152
 rongeait	152
 peeta	152
@@ -39597,7 +39432,6 @@ superstitieuse	150
 coucheras	150
 serrez-moi	150
 espadon	150
-aly	150
 hon	150
 bot	150
 sd	150
@@ -39714,7 +39548,6 @@ oppresseur	149
 laideron	149
 ochoa	149
 circulé	149
-damme	149
 mémère	149
 déboires	149
 toussé	149
@@ -39795,7 +39628,6 @@ prend-le	148
 embauchez	148
 dansiez	148
 pendez	148
-serra	148
 za	148
 pulpe	148
 conférencier	148
@@ -39870,7 +39702,6 @@ cite-moi	148
 exhumé	148
 liddy	148
 repentez-vous	148
-chappelle	148
 tamra	148
 onguent	148
 téléréalité	148
@@ -39898,7 +39729,6 @@ mordus	148
 portoricaine	148
 exalté	148
 séduis	148
-dianne	148
 percutant	148
 envoie-nous	148
 épanchement	148
@@ -39913,7 +39743,6 @@ plumé	148
 heywood	148
 comic-con	148
 gagnantes	148
-pise	148
 ethniques	147
 vanné	147
 autumn	147
@@ -39931,7 +39760,6 @@ sainte-marie	147
 prierais	147
 stallone	147
 éjaculé	147
-aujourdhui	147
 alertés	147
 éclatez-vous	147
 freezer	147
@@ -40324,7 +40152,6 @@ revends	145
 rentrions	145
 leprechaun	145
 colts	145
-samy	145
 mehra	145
 non-violence	145
 présentoir	145
@@ -40519,7 +40346,6 @@ tremblay	144
 fabienne	144
 bogey	144
 rath	144
-débarasse	144
 retriever	144
 jarretière	144
 windy	144
@@ -40618,7 +40444,6 @@ courrai	143
 sous-comité	143
 réouvrir	143
 sous-effectif	143
-kidd	143
 vidéoclub	143
 cohabitation	143
 kaito	143
@@ -40777,7 +40602,6 @@ courre	142
 sieu	142
 bouées	142
 salander	142
-rappellez	142
 supplieras	142
 littleton	142
 pixels	142
@@ -40822,7 +40646,6 @@ darkness	142
 marky	142
 confection	142
 trappeur	142
-parr	142
 écouterez	142
 savait-elle	142
 aéronavale	142
@@ -41059,7 +40882,6 @@ forestière	140
 engloutis	140
 vaziri	140
 privatisation	140
-tobby	140
 détestons	140
 nesbitt	140
 tinder	140
@@ -41186,7 +41008,6 @@ attitré	139
 maintenez-le	139
 étreintes	139
 tournerai	139
-chii	139
 nor	139
 neo	139
 frenchie	139
@@ -41194,7 +41015,6 @@ mishima	139
 mentionnent	139
 pollue	139
 hula	139
-attrapper	139
 innovations	139
 scribe	139
 utilisions	139
@@ -41619,7 +41439,6 @@ holtz	137
 boers	137
 kiyoshi	137
 apprends-lui	137
-jett	137
 irrégularité	137
 détruirais	137
 winstone	137
@@ -41735,14 +41554,12 @@ aventurière	136
 débutent	136
 embarrassez	136
 délivrés	136
-oss	136
 bolcheviks	136
 knut	136
 exploitant	136
 teal	136
 hekawis	136
 rafraîchissante	136
-attrappe	136
 compulsive	136
 airways	136
 déconnait	136
@@ -41904,7 +41721,6 @@ court-circuité	135
 désillusion	135
 courbure	135
 tendait	135
-pippi	135
 achèteront	135
 détendra	135
 canneberges	135
@@ -41979,7 +41795,6 @@ terre-neuve	134
 guapo	134
 placera	134
 soutenais	134
-serrais	134
 divagues	134
 débordent	134
 concierges	134
@@ -42193,7 +42008,6 @@ mayweather	133
 interplanétaire	133
 macleod	133
 réparais	133
-camionette	133
 zandra	133
 rocheux	133
 mélanome	133
@@ -42240,7 +42054,6 @@ influente	133
 gorgone	133
 saoûl	133
 noyait	133
-mirroir	133
 emmènerons	133
 ravale	133
 clôt	133
@@ -42468,7 +42281,6 @@ nissan	131
 défaillances	131
 playback	131
 troubadour	131
-arêtes	131
 acclame	131
 olin	131
 chicanos	131
@@ -42495,7 +42307,6 @@ yak	131
 cache-moi	131
 cryptée	131
 acclamer	131
-conn	131
 inchangé	131
 inhibiteurs	131
 saint-sylvestre	131
@@ -42574,7 +42385,6 @@ fie-toi	131
 echolls	131
 picsou	131
 garvin	131
-aahh	131
 embellit	131
 mohan	131
 palliatifs	131
@@ -42650,7 +42460,6 @@ affirmait	130
 incommensurable	130
 superviseurs	130
 souza	130
-marrie	130
 écris-le	130
 chancellerie	130
 rejets	130
@@ -42843,7 +42652,6 @@ recentrer	129
 rirai	129
 épates	129
 télévisés	129
-paterson	129
 costco	129
 chausson	129
 corresponds	129
@@ -43212,7 +43020,6 @@ optimal	127
 centaures	127
 gabarit	127
 booty	127
-putt	127
 gérons	127
 entraîneuse	127
 convoyeur	127
@@ -43374,7 +43181,6 @@ légaliser	126
 échangera	126
 descendrais	126
 herzog	126
-dattes	126
 entreposer	126
 faîtes-le	126
 patchs	126
@@ -43522,7 +43328,6 @@ fabriquons	126
 gonorrhée	126
 négligez	126
 persistante	126
-natte	126
 delancey	126
 châtié	126
 hippy	126
@@ -43541,7 +43346,6 @@ hôtelier	126
 paracétamol	126
 emblématique	126
 abdo	126
-totallement	126
 bassesse	126
 lal	126
 fait-le	126
@@ -43977,13 +43781,11 @@ lar	123
 vigoureuse	123
 magnificence	123
 coloniser	123
-embrase	123
 aphasie	123
 corrompues	123
 intestinal	123
 dénouer	123
 réveillerais	123
-zooey	123
 byzance	123
 kettle	123
 latins	123
@@ -44003,7 +43805,6 @@ wok	123
 cuillers	123
 respirable	123
 crawl	123
-chui	123
 jamil	123
 bavette	123
 canaveral	123
@@ -44111,7 +43912,6 @@ frampton	123
 spartiate	123
 voyelle	123
 fra	123
-appellez-moi	123
 amaia	123
 instar	123
 rigolant	123
@@ -44144,7 +43944,6 @@ geraldine	122
 ddass	122
 reset	122
 kaput	122
-millionaire	122
 asservi	122
 cheminot	122
 effendi	122
@@ -44283,7 +44082,6 @@ foa	122
 citerai	122
 bougres	122
 bower	122
-cee	122
 malabar	122
 impudent	122
 appliquant	122
@@ -44411,7 +44209,6 @@ samira	121
 wellesley	121
 thin	121
 tenterais	121
-coon	121
 crèches	121
 brixton	121
 endormait	121
@@ -44423,7 +44220,6 @@ réducteur	121
 puisse-t-il	121
 mountains	121
 endiguer	121
-vissé	121
 dreyfuss	121
 hidalgo	121
 rottweiler	121
@@ -44776,7 +44572,6 @@ versent	119
 dévalise	119
 triomphes	119
 malveillants	119
-sest	119
 portatif	119
 target	119
 paradine	119
@@ -44845,7 +44640,6 @@ lorie	119
 cousteau	119
 inaugural	119
 akley	119
-noon	119
 persévérant	119
 kowloon	119
 jours-là	119
@@ -44864,13 +44658,11 @@ affections	119
 whoopi	119
 glissière	119
 régence	119
-appelerais	119
 daimon	119
 bolides	118
 apitoiement	118
 verticalement	118
 jongleur	118
-rabin	118
 flannery	118
 ducs	118
 négliges	118
@@ -45148,7 +44940,6 @@ gatorade	117
 surchargés	117
 donnerez-vous	117
 conspirateur	117
-robie	117
 brisbane	117
 persévère	117
 transportaient	117
@@ -45232,7 +45023,6 @@ vivable	117
 déshonorant	117
 explorons	117
 vicieuses	117
-lass	117
 daph	117
 collagène	117
 réinitialisation	117
@@ -45260,7 +45050,6 @@ cow	117
 accentue	117
 punirai	117
 taxé	117
-linn	117
 inclination	117
 danseras	117
 réchappé	117
@@ -45592,7 +45381,6 @@ têtards	115
 murmurait	115
 sous-dural	115
 empestes	115
-mma	115
 disparaissant	115
 élégamment	115
 risquera	115
@@ -45766,7 +45554,6 @@ remonterai	114
 estevez	114
 titubant	114
 nougat	114
-helo	114
 wonderland	114
 chez-toi	114
 darkseid	114
@@ -45784,7 +45571,6 @@ endurcie	114
 branchées	114
 émoussé	114
 contactent	114
-joann	114
 renvoyez-les	114
 dakara	114
 oms	114
@@ -45836,7 +45622,6 @@ bâille	114
 amantes	114
 voyagera	114
 fonctionnant	114
-less	114
 pâleur	114
 polaroïd	114
 glaise	114
@@ -45952,7 +45737,6 @@ asseyant	113
 demandeurs	113
 doughnuts	113
 guilford	113
-capp	113
 aliocha	113
 willi	113
 déshérité	113
@@ -46139,7 +45923,6 @@ plairas	113
 suzi	113
 engrossé	113
 routinier	113
-débarassé	113
 gangnam	113
 ioi	113
 désaxé	113
@@ -46268,7 +46051,6 @@ sbire	112
 effaçant	112
 cramoisi	112
 concerne-t-il	112
-evidement	112
 thompkins	112
 léve-toi	112
 speer	112
@@ -46535,7 +46317,6 @@ hammersmith	111
 donne-t-il	111
 corinthe	111
 tomberaient	111
-jeet	111
 muchas	111
 farouchement	111
 blousons	111
@@ -46615,7 +46396,6 @@ broussailles	110
 affirmative	110
 unifiée	110
 rainures	110
-jarrod	110
 dévaster	110
 nose	110
 shed	110
@@ -46720,7 +46500,6 @@ ulysses	110
 géologiques	110
 hammerstein	110
 maribel	110
-ammène	110
 hakuna	110
 bibelot	110
 vasculaires	110
@@ -46837,7 +46616,6 @@ képi	109
 admit	109
 pommeau	109
 puisé	109
-freed	109
 vodkas	109
 adressera	109
 débourser	109
@@ -46910,7 +46688,6 @@ soixante-quinze	109
 mouillez	109
 regorgent	109
 calypso	109
-mitchel	109
 jono	109
 celle-ià	109
 sada	109
@@ -46949,7 +46726,6 @@ employons	109
 listing	109
 sous-traitants	109
 déplacera	109
-courier	109
 faro	109
 prompte	109
 odd	109
@@ -47087,7 +46863,6 @@ dépressifs	108
 agissaient	108
 expos	108
 turbin	108
-rosse	108
 meant	108
 alastair	108
 recommenceras	108
@@ -47179,7 +46954,6 @@ chanterais	108
 visées	108
 pourchassée	108
 ic	108
-mathews	108
 péquenots	108
 chtouille	108
 speck	108
@@ -47472,7 +47246,6 @@ malmenée	107
 condamnons	107
 délabrée	107
 jozef	107
-pourait	107
 phillipe	107
 fichaient	107
 vibrante	107
@@ -47592,7 +47365,6 @@ fichez-lui	106
 passif-agressif	106
 mino	106
 replient	106
-lyn	106
 destrier	106
 lope	106
 greed	106
@@ -47755,7 +47527,6 @@ kazama	106
 jeri	106
 aristide	106
 manipulant	106
-randal	106
 hossein	106
 fantastic	106
 estropiés	106
@@ -47827,7 +47598,6 @@ bodaway	105
 résille	105
 cicatriciel	105
 théoricien	105
-précédement	105
 roué	105
 egbert	105
 darpa	105
@@ -47871,7 +47641,6 @@ interceptés	105
 accompagnant	105
 envoit	105
 géologues	105
-loo	105
 envahissante	105
 vomissais	105
 urkel	105
@@ -47924,7 +47693,6 @@ crions	105
 smokings	105
 wynonna	105
 reverrons-nous	105
-proof	105
 ouin	105
 minier	105
 trouverons-nous	105
@@ -48112,7 +47880,6 @@ doogie	104
 contractuelle	104
 réduisons	104
 serrerai	104
-fromm	104
 radial	104
 pincez-moi	104
 emanuel	104
@@ -48464,7 +48231,6 @@ calciné	103
 fox-trot	103
 krug	103
 muffy	103
-conasse	103
 haroun	103
 enfonçait	103
 congèle	103
@@ -48689,7 +48455,6 @@ interdise	102
 sixers	102
 nour	102
 senhor	102
-charriot	102
 admettrai	102
 absorbés	102
 détournements	102
@@ -48838,7 +48603,6 @@ zidane	102
 couard	102
 bubs	102
 détachent	102
-mms	102
 refaites-le	102
 jumpers	102
 pratap	102
@@ -48861,7 +48625,6 @@ diarrhées	101
 il-te	101
 enquêtiez	101
 dégueux	101
-pappy	101
 courez-vous	101
 ciboulot	101
 rirez	101

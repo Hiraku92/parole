@@ -40,6 +40,31 @@ for l in lignes:
 lignes = [l for l in lignes if not (l.split("\t")[0] == plier(l.split("\t")[0])
                                      and meilleure.get(l.split("\t")[0], 0) > 10 * int(l.split("\t")[1]))]
 
+# Fautes d'apostrophe fréquentes dans les sous-titres (le clavier les corrigera en « j'ai », « c'est »…).
+BLOQUES = {
+    "jai", "cest", "jen", "jaime", "quil", "quils", "quelles-", "lai", "tai", "sest", "cetait", "jetais",
+    "jarrive", "mavez", "maime", "taime", "laime", "nimporte", "quon", "jusqua", "aujourdhui", "quelquun",
+    "jespere", "jy", "jsuis", "jvais", "jsais", "chui", "taurais", "jaurais", "javais", "navait", "netait",
+    "darriver", "dabord", "daccord", "lhomme", "lheure", "lamour", "letat", "lequipe", "jentends", "jattends",
+    "jaimerais", "jadore", "jarrete", "jessaie", "jaimais", "sil", "sils", "quelquechose", "parceque",
+}
+freq = {l.split("\t")[0]: int(l.split("\t")[1]) for l in lignes}
+
+
+def faute_de_double(m):
+    """« appeller » quand « appeler » est 10 fois plus fréquent, et l'inverse."""
+    n = freq[m]
+    for i in range(len(m) - 1):
+        if m[i] == m[i + 1] and freq.get(m[:i] + m[i + 1:], 0) > 10 * n:
+            return True
+    for i in range(len(m)):
+        if freq.get(m[:i + 1] + m[i] + m[i + 1:], 0) > 10 * n:
+            return True
+    return False
+
+
+lignes = [l for l in lignes if l.split("\t")[0] not in BLOQUES and not faute_de_double(l.split("\t")[0])]
+
 with open(sortie, "w", encoding="utf-8", newline="\n") as f:
     f.write("\n".join(lignes) + "\n")
 print(len(lignes), "mots écrits dans", sortie)
