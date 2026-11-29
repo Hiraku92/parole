@@ -35,6 +35,7 @@ final class EtatClavier: ObservableObject {
     private var minuteurEffacer: Timer?
     private var effacementsRepetes = 0
     private var minuteurDictee: Timer?
+    private var demandeDictee = Date.distantPast
     private let vibreur = UIImpactFeedbackGenerator(style: .light)
 
     private var proxy: UITextDocumentProxy? { controleur?.textDocumentProxy }
@@ -269,7 +270,7 @@ final class EtatClavier: ObservableObject {
 
     func micro() {
         if !Partage.shared.groupeDisponible || !accesComplet {
-            controleur?.ouvrirApp(URL(string: "parole://dicter?depuis=clavier")!)
+            ouvrirParole()
             return
         }
         switch Partage.shared.etat {
@@ -279,11 +280,23 @@ final class EtatClavier: ObservableObject {
             if Partage.shared.micPret {
                 Signal.demarrer.envoyer()
             } else {
-                controleur?.ouvrirApp(URL(string: "parole://dicter?depuis=clavier")!)
+                ouvrirParole()
             }
         }
         etatDictee = .enregistrement
+        demandeDictee = Date()
         suivreDictee()
+    }
+
+    /// Ouvre Parole pour allumer le micro, avec l'app d'origine pour y revenir tout seul.
+    private func ouvrirParole() {
+        var composants = URLComponents(string: "parole://dicter")!
+        var parametres = [URLQueryItem(name: "depuis", value: "clavier")]
+        let hote = controleur?.identifiantHote
+        Partage.shared.noter("Clavier : app d'origine = \(hote ?? "inconnue")")
+        if let hote { parametres.append(URLQueryItem(name: "retour", value: hote)) }
+        composants.queryItems = parametres
+        if let url = composants.url { controleur?.ouvrirApp(url) }
     }
 
     func arreterDictee() { Signal.arreter.envoyer() }
@@ -314,8 +327,13 @@ final class EtatClavier: ObservableObject {
             if etat != .enregistrement && etat != .transcription && self.etatDictee != .enregistrement {
                 self.minuteurDictee?.invalidate(); self.minuteurDictee = nil
             }
-            if etat == .enregistrement || etat == .transcription || Partage.shared.micPret {
+            if Partage.shared.micPret {
                 self.etatDictee = etat
+            } else if self.etatDictee == .enregistrement || self.etatDictee == .transcription,
+                      Date().timeIntervalSince(self.demandeDictee) > 8 {
+                // L'app ne répond plus (fermée par iOS) : le clavier se débloque.
+                self.etatDictee = .inactif
+                self.minuteurDictee?.invalidate(); self.minuteurDictee = nil
             }
         }
     }

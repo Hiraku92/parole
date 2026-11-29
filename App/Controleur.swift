@@ -265,10 +265,16 @@ final class Controleur: ObservableObject {
     // MARK: - Activité en direct (Dynamic Island)
 
     private func demarrerActivite() {
-        guard activite == nil, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        guard activite == nil else { return }
+        let autorise = ActivityAuthorizationInfo().areActivitiesEnabled
+        if !autorise { Partage.shared.noter("Activités en direct désactivées pour Parole (Réglages › Parole)") }
         let etat = DicteeActivite.ContentState(etat: "ecoute", debut: .now, apercu: "")
-        activite = try? Activity.request(attributes: DicteeActivite(mode: reglages.mode.nom),
-                                         content: .init(state: etat, staleDate: nil), pushType: nil)
+        do {
+            activite = try Activity.request(attributes: DicteeActivite(mode: reglages.mode.nom),
+                                            content: .init(state: etat, staleDate: nil), pushType: nil)
+        } catch {
+            Partage.shared.noter("Activité refusée : \(error)")
+        }
     }
 
     private func mettreAJourActivite(_ etat: String) async {
@@ -325,12 +331,39 @@ final class Controleur: ObservableObject {
         }
     }
 
+    /// Rouvre l'app d'où vient la dictée (API privée de SpringBoard, permise hors App Store).
+    static func revenirA(_ identifiant: String) {
+        guard let classe = NSClassFromString("LSApplicationWorkspace") as? NSObject.Type,
+              classe.responds(to: NSSelectorFromString("defaultWorkspace")),
+              let espace = classe.perform(NSSelectorFromString("defaultWorkspace"))?.takeUnretainedValue() as? NSObject else {
+            Partage.shared.noter("Retour auto : espace de travail introuvable")
+            return
+        }
+        let ouvrir = NSSelectorFromString("openApplicationWithBundleID:")
+        guard espace.responds(to: ouvrir) else {
+            Partage.shared.noter("Retour auto : fonction indisponible")
+            return
+        }
+        let ok = espace.perform(ouvrir, with: identifiant) != nil
+        Partage.shared.noter("Retour auto vers \(identifiant) : \(ok ? "demandé" : "refusé")")
+    }
+
     // MARK: - Ouverture par lien (depuis le clavier)
 
     func ouvrir(_ url: URL) {
         guard url.scheme == "parole" else { return }
+        let parametres = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        let retour = parametres.first(where: { $0.name == "retour" })?.value
         switch url.host {
-        case "dicter": demarrer(depuisClavier: url.query?.contains("clavier") == true)
+        case "dicter":
+            Task {
+                await demarrerAsync(depuisClavier: url.query?.contains("clavier") == true)
+                if etat == .enregistrement, let retour, !retour.isEmpty {
+                    try? await Task.sleep(for: .milliseconds(250))
+                    Self.revenirA(retour)
+                }
+            }
+            return
         case "arreter": arreter()
         default: break
         }

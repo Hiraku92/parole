@@ -87,6 +87,17 @@ final class KeyboardViewController: UIInputViewController {
         if sombre != etat.sombre { etat.sombre = sombre }
     }
 
+    /// Identifiant de l'app où l'on écrit (propriété privée d'iOS ; peut être absente).
+    var identifiantHote: String? {
+        for nom in ["_hostBundleID", "_hostApplicationBundleIdentifier"] {
+            let s = NSSelectorFromString(nom)
+            for objet in [self as NSObject, parent as NSObject?].compactMap({ $0 }) where objet.responds(to: s) {
+                if let v = objet.perform(s)?.takeUnretainedValue() as? String, !v.isEmpty, v != "<null>" { return v }
+            }
+        }
+        return nil
+    }
+
     /// Ouvre l'app Parole (un clavier n'a pas accès au micro : c'est l'app qui écoute).
     func ouvrirApp(_ url: URL) {
         var repondeur: UIResponder? = self
