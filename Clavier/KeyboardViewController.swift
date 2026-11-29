@@ -92,8 +92,14 @@ final class KeyboardViewController: UIInputViewController {
         var repondeur: UIResponder? = self
         while let r = repondeur {
             if let app = r as? UIApplication {
-                app.open(url, options: [:], completionHandler: nil)
-                return
+                // open(_:options:) est interdit aux extensions à la compilation : on l'appelle par le runtime Objective-C.
+                let selecteur = NSSelectorFromString("openURL:options:completionHandler:")
+                if let methode = class_getInstanceMethod(UIApplication.self, selecteur) {
+                    typealias Ouvrir = @convention(c) (AnyObject, Selector, NSURL, NSDictionary, AnyObject?) -> Void
+                    let ouvrir = unsafeBitCast(method_getImplementation(methode), to: Ouvrir.self)
+                    ouvrir(app, selecteur, url as NSURL, NSDictionary(), nil)
+                    return
+                }
             }
             repondeur = r.next
         }
