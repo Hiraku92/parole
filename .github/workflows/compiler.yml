@@ -1,0 +1,74 @@
+name: Compiler l'app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compiler
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Choisir le Xcode le plus récent
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          echo "Xcode : $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Essais des règles de mise en forme
+        run: |
+          swiftc Shared/MiseEnForme.swift Shared/Partage.swift Essais/main.swift -o essais
+          ./essais
+
+      - name: Générer le projet Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Compiler
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Parole.xcodeproj -scheme Parole -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            | tee xcodebuild.log | grep -E "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/Build/Products/Release-iphoneos/Parole.app
+
+      - name: Afficher les erreurs de compilation
+        if: failure()
+        run: grep -E "error:" -A3 xcodebuild.log | head -150 || tail -100 xcodebuild.log
+
+      - name: Fabriquer le .ipa (signature provisoire avec les droits, pour Sideloadly / SideStore)
+        run: |
+          APP=build/Build/Products/Release-iphoneos/Parole.app
+          codesign -f -s - --entitlements Clavier/ParoleClavier.entitlements "$APP/PlugIns/ParoleClavier.appex"
+          codesign -f -s - --entitlements App/Parole.entitlements "$APP"
+          mkdir -p Payload && cp -R "$APP" Payload/
+          zip -qry Parole.ipa Payload
+          ls -lh Parole.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Parole-ipa
+          path: Parole.ipa
+
+      - name: Publier dans la version « derniere »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete derniere -y --cleanup-tag || true
+          gh release create derniere Parole.ipa --prerelease --title "Dernière compilation" \
+            --notes "Compilée automatiquement depuis ${GITHUB_SHA::7}. Installe Parole.ipa avec Sideloadly ou SideStore."
