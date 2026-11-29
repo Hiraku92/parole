@@ -75,7 +75,7 @@ struct Reglages: Codable, Equatable, Sendable {
     var sonsTouches: Bool = true
     var vibrationsTouches: Bool = true
     /// Minutes pendant lesquelles le micro reste prêt après une dictée (dictée sans changer d'app).
-    var sessionMinutes: Int = 5
+    var sessionMinutes: Int = 30
 
     init() {}
 
@@ -121,15 +121,51 @@ final class Partage: @unchecked Sendable {
     /// Faux si le groupe d'apps n'a pas été accordé à la signature (sideload) : le clavier passe alors par le presse-papiers.
     let groupeDisponible: Bool
 
+    /// Identifiant réel du groupe : SideStore / AltStore le renomment à la signature
+    /// (suffixe avec l'équipe du compte), on le retrouve donc à l'exécution.
+    let groupeUtilise: String?
+
     private init() {
-        if let d = UserDefaults(suiteName: groupeApp),
-           FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupeApp) != nil {
+        if let groupe = Self.trouverGroupe(), let d = UserDefaults(suiteName: groupe) {
             defaults = d
             groupeDisponible = true
+            groupeUtilise = groupe
         } else {
             defaults = .standard
             groupeDisponible = false
+            groupeUtilise = nil
         }
+    }
+
+    static func trouverGroupe() -> String? {
+        var candidats: [String] = []
+        let ici = Bundle.main.bundleURL
+        var paquets = [ici]
+        if ici.pathExtension == "appex" { paquets.append(ici.deletingLastPathComponent().deletingLastPathComponent()) }
+        for paquet in paquets {
+            if let info = NSDictionary(contentsOf: paquet.appendingPathComponent("Info.plist")),
+               let groupes = info["ALTAppGroups"] as? [String] {
+                candidats += groupes
+            }
+            candidats += groupesDuProfil(paquet)
+        }
+        candidats.append(groupeApp)
+        let fm = FileManager.default
+        let utilisables = candidats.filter { fm.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil }
+        return utilisables.first(where: { $0.localizedCaseInsensitiveContains("parole") }) ?? utilisables.first
+    }
+
+    /// Groupes déclarés dans le profil de signature embarqué (embedded.mobileprovision).
+    static func groupesDuProfil(_ paquet: URL) -> [String] {
+        guard let data = try? Data(contentsOf: paquet.appendingPathComponent("embedded.mobileprovision")),
+              let texte = String(data: data, encoding: .isoLatin1),
+              let debut = texte.range(of: "<?xml"),
+              let fin = texte.range(of: "</plist>", range: debut.upperBound..<texte.endIndex),
+              let xml = String(texte[debut.lowerBound..<fin.upperBound]).data(using: .isoLatin1),
+              let plist = try? PropertyListSerialization.propertyList(from: xml, format: nil) as? [String: Any],
+              let droits = plist["Entitlements"] as? [String: Any],
+              let groupes = droits["com.apple.security.application-groups"] as? [String] else { return [] }
+        return groupes
     }
 
     var reglages: Reglages {

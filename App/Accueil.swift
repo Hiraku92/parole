@@ -31,7 +31,7 @@ struct Accueil: View {
                             .animation(.easeInOut, value: c.etat)
 
                         if c.depuisClavier && c.etat == .enregistrement {
-                            bandeau("Tu peux revenir dans ton app (« ◀ » en haut à gauche) : je continue d'écouter. Touche « Terminé » dans le clavier quand tu as fini.", symbole: "arrow.uturn.backward.circle.fill")
+                            bandeau("Reviens dans ton app (« ◀ » en haut à gauche) : je continue d'écouter. Touche « Terminé » dans le clavier quand tu as fini. Ensuite, pendant \(c.reglages.sessionMinutes) min, le micro du clavier dictera sans repasser par ici.", symbole: "arrow.uturn.backward.circle.fill")
                         }
                         if let erreur = c.erreur {
                             bandeau(erreur, symbole: "exclamationmark.triangle.fill")
@@ -107,8 +107,9 @@ struct Accueil: View {
             HStack {
                 Text("Texte").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
                 Spacer()
-                if c.dureeTranscription > 0 {
-                    Text(String(format: "%.1f s", c.dureeTranscription)).font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+                if c.dureeReconnaissance > 0 {
+                    Text(String(format: "Reconnaissance %.1f s · Relecture %.1f s", c.dureeReconnaissance, c.dureeRelecture))
+                        .font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
                 }
             }
             TextEditor(text: $c.texte, selection: $selection)

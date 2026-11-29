@@ -49,6 +49,30 @@ final class Enregistreur: @unchecked Sendable {
         return audio
     }
 
+    /// Nombre d'échantillons enregistrés depuis `commencer()`.
+    var nombreEchantillons: Int {
+        verrou.lock(); defer { verrou.unlock() }
+        return echantillons.count
+    }
+
+    /// Copie d'un morceau de l'enregistrement en cours.
+    func extrait(_ plage: Range<Int>) -> [Float] {
+        verrou.lock(); defer { verrou.unlock() }
+        let fin = min(plage.upperBound, echantillons.count)
+        guard plage.lowerBound < fin else { return [] }
+        return Array(echantillons[plage.lowerBound..<fin])
+    }
+
+    /// Volume moyen (RMS) des dernières `secondes`, pour repérer les pauses.
+    func volumeRecent(secondes: Double) -> Float {
+        verrou.lock(); defer { verrou.unlock() }
+        let n = min(echantillons.count, Int(secondes * 16_000))
+        guard n > 0 else { return 0 }
+        var somme: Float = 0
+        for v in echantillons[(echantillons.count - n)...] { somme += v * v }
+        return sqrt(somme / Float(n))
+    }
+
     private func recevoir(_ tampon: AVAudioPCMBuffer) {
         // Niveau sonore pour l'animation
         if let canal = tampon.floatChannelData?[0] {

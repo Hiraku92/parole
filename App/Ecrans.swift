@@ -50,7 +50,7 @@ struct ReglagesVue: View {
                     Toggle("Correction automatique", isOn: $c.reglages.correctionAuto)
                     Toggle("Sons des touches", isOn: $c.reglages.sonsTouches)
                     Toggle("Vibrations des touches", isOn: $c.reglages.vibrationsTouches)
-                    Stepper("Micro prêt \(c.reglages.sessionMinutes) min après une dictée", value: $c.reglages.sessionMinutes, in: 0...30)
+                    Stepper("Micro prêt \(c.reglages.sessionMinutes) min après une dictée", value: $c.reglages.sessionMinutes, in: 0...240, step: 5)
                 } header: { Text("Clavier") } footer: {
                     Text("Tant que le micro est prêt (point orange en haut de l'écran), le bouton micro du clavier dicte sans repasser par l'app.")
                 }
@@ -58,7 +58,9 @@ struct ReglagesVue: View {
                 Section("Mise en place") {
                     etape(1, "Réglages › Général › Clavier › Claviers › Ajouter un clavier › Parole.")
                     etape(2, "Touche Parole, puis active « Autoriser l'accès complet » : sans lui, le clavier ne peut pas lire tes dictées.")
-                    etape(3, "Réglages › Bouton Action › Raccourci › choisis « Dicter » (Parole).")
+                    etape(3, "Réglages › Bouton Action › Raccourci › choisis « Dicter » (Parole) : la dictée démarre sans quitter l'app en cours.")
+                    LabeledContent("Partage app ⇄ clavier", value: Partage.shared.groupeUtilise ?? "indisponible")
+                        .font(.caption)
                     if !Partage.shared.groupeDisponible {
                         Label("Le partage entre l'app et le clavier n'a pas été accordé à l'installation : le clavier passera par le presse-papiers.", systemImage: "exclamationmark.triangle")
                             .font(.caption).foregroundStyle(.orange)

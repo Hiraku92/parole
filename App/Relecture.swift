@@ -18,9 +18,27 @@ enum Relecture {
         }
     }
 
-    static func reecrire(_ texte: String, mode: ModeEcriture, vocabulaire: [String]) async -> String? {
+    @MainActor private static var sessionPrete: (cle: String, session: LanguageModelSession)?
+
+    /// Prépare le modèle pendant que l'utilisateur parle : la relecture démarre ensuite sans attente.
+    @MainActor static func prechauffer(mode: ModeEcriture, vocabulaire: [String]) {
+        guard disponible, mode != .brut else { return }
+        let consignes = instructions(mode: mode, vocabulaire: vocabulaire)
+        let session = LanguageModelSession(instructions: consignes)
+        session.prewarm()
+        sessionPrete = (consignes, session)
+    }
+
+    @MainActor static func reecrire(_ texte: String, mode: ModeEcriture, vocabulaire: [String]) async -> String? {
         guard disponible, mode != .brut, !texte.isEmpty else { return nil }
-        let session = LanguageModelSession(instructions: instructions(mode: mode, vocabulaire: vocabulaire))
+        let consignes = instructions(mode: mode, vocabulaire: vocabulaire)
+        let session: LanguageModelSession
+        if let pret = sessionPrete, pret.cle == consignes {
+            session = pret.session
+        } else {
+            session = LanguageModelSession(instructions: consignes)
+        }
+        sessionPrete = nil
         do {
             let reponse = try await session.respond(
                 to: "Texte dicté à corriger :\n\(texte)",

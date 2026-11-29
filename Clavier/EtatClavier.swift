@@ -311,6 +311,12 @@ final class EtatClavier: ObservableObject {
 
     /// Appelé quand l'app signale un nouveau texte.
     func dicteeRecue() {
+        // Sans groupe partagé, le texte n'arrive que par le presse-papiers.
+        if !Partage.shared.groupeDisponible {
+            etatDictee = .inactif
+            if reglages.insertionAuto { collerPressePapiers() }
+            return
+        }
         rafraichirDictee()
         insererSiNouvelle(force: true)
     }

@@ -1,3 +1,4 @@
+import ActivityKit
 import AVFoundation
 import SwiftUI
 import UIKit
@@ -11,7 +12,9 @@ final class Controleur: ObservableObject {
     @Published private(set) var niveau: Float = 0
     @Published var texte: String = ""
     @Published private(set) var brut: String = ""
-    @Published private(set) var dureeTranscription: TimeInterval = 0
+    /// Temps entre « stop » et le texte reconnu, puis durée de la relecture IA.
+    @Published private(set) var dureeReconnaissance: TimeInterval = 0
+    @Published private(set) var dureeRelecture: TimeInterval = 0
     @Published private(set) var progressionModele: Double = 1
     @Published private(set) var messageModele: String = ""
     @Published var erreur: String?
@@ -28,7 +31,14 @@ final class Controleur: ObservableObject {
     private let signaux = EcouteSignaux()
     private var minuteurSession: Timer?
     private var minuteurPouls: Timer?
+    private var minuteurPauses: Timer?
     private var derniereEcritureNiveau = Date.distantPast
+    private var activite: Activity<DicteeActivite>?
+
+    // Transcription au fil de l'eau : chaque pause envoie le morceau précédent au modèle
+    // pendant que l'on continue de parler ; au « stop », il ne reste que la fin à traiter.
+    private var debutMorceau = 0
+    private var morceaux: [Task<String, Never>] = []
 
     private init() {
         enregistreur.surNiveau = { [weak self] n in
@@ -75,74 +85,145 @@ final class Controleur: ObservableObject {
         etat == .enregistrement ? arreter() : demarrer(depuisClavier: false)
     }
 
+    /// Pour le bouton Action : attend que le micro soit vraiment parti avant de rendre la main.
+    func basculerAsync() async {
+        if etat == .enregistrement { arreter() } else { await demarrerAsync(depuisClavier: false) }
+    }
+
     func demarrer(depuisClavier: Bool) {
+        Task { await demarrerAsync(depuisClavier: depuisClavier) }
+    }
+
+    func demarrerAsync(depuisClavier: Bool) async {
         guard etat != .enregistrement, etat != .transcription else { return }
         self.depuisClavier = depuisClavier
         erreur = nil
-        Task {
-            guard await AVAudioApplication.requestRecordPermission() else {
-                erreur = "Parole n'a pas accès au micro. Autorise-le dans Réglages › Parole."
-                return
-            }
-            do {
-                try enregistreur.allumer()
-            } catch {
-                erreur = "Le micro n'a pas pu démarrer : \(error.localizedDescription)"
-                return
-            }
-            minuteurSession?.invalidate()
-            enregistreur.commencer()
-            changerEtat(.enregistrement)
-            demarrerPouls()
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        guard await AVAudioApplication.requestRecordPermission() else {
+            erreur = "Parole n'a pas accès au micro. Autorise-le dans Réglages › Parole."
+            return
         }
+        do {
+            try enregistreur.allumer()
+        } catch {
+            erreur = "Le micro n'a pas pu démarrer : \(error.localizedDescription)"
+            return
+        }
+        minuteurSession?.invalidate()
+        enregistreur.commencer()
+        debutMorceau = 0
+        morceaux = []
+        changerEtat(.enregistrement)
+        demarrerPouls()
+        demarrerActivite()
+        surveillerPauses()
+        if reglages.relectureIA { Relecture.prechauffer(mode: reglages.mode, vocabulaire: reglages.vocabulaire) }
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
     }
 
     func annuler() {
         guard etat == .enregistrement else { return }
+        minuteurPauses?.invalidate()
         _ = enregistreur.terminer()
+        morceaux.forEach { $0.cancel() }
+        morceaux = []
         changerEtat(.pret)
+        Task { await finirActivite(apercu: "Annulé") }
         programmerFinSession()
     }
 
     func arreter() {
         guard etat == .enregistrement else { return }
+        minuteurPauses?.invalidate()
+        let fin = Date()
+        let total = enregistreur.nombreEchantillons
+        let reste = enregistreur.extrait(debutMorceau..<total)
         let audio = enregistreur.terminer()
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         guard audio.count > 8_000 else { // moins d'une demi-seconde
             changerEtat(.pret)
+            Task { await finirActivite(apercu: "Rien entendu") }
             programmerFinSession()
             return
         }
         changerEtat(.transcription)
+        Task { await mettreAJourActivite("transcription") }
         let tache = UIApplication.shared.beginBackgroundTask(withName: "transcription")
         Task {
             defer { UIApplication.shared.endBackgroundTask(tache) }
-            await transcrire(audio)
+            await transcrire(audio: audio, reste: reste, fin: fin)
             changerEtat(.pret)
             programmerFinSession()
         }
     }
 
-    private func transcrire(_ audio: [Float]) async {
+    private var utiliseMorceaux: Bool { reglages.moteur != .apple }
+
+    /// Toutes les 0,3 s : si l'on vient de marquer une pause après au moins 4 s de parole,
+    /// le morceau part en transcription sans attendre la fin.
+    private func surveillerPauses() {
+        minuteurPauses?.invalidate()
+        guard utiliseMorceaux else { return }
+        minuteurPauses = Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.verifierPause() }
+        }
+    }
+
+    private func verifierPause() {
+        guard etat == .enregistrement else { return }
+        let total = enregistreur.nombreEchantillons
+        guard total - debutMorceau >= 16_000 * 4 else { return }
+        guard enregistreur.volumeRecent(secondes: 0.6) < 0.012 else { return }
+        let coupe = total - 4_800 // au milieu du silence
+        let morceau = enregistreur.extrait(debutMorceau..<coupe)
+        debutMorceau = coupe
+        envoyerMorceau(morceau)
+    }
+
+    private func envoyerMorceau(_ audio: [Float]) {
+        let precedent = morceaux.last
+        let moteur = reglages.moteur
+        let vocabulaire = reglages.vocabulaire
+        morceaux.append(Task {
+            let contexte = await precedent?.value ?? ""
+            guard !audio.isEmpty else { return "" }
+            return (try? await Transcripteur.shared.transcrire(audio, fichier: nil, moteur: moteur,
+                                                               vocabulaire: vocabulaire, contexte: contexte)) ?? ""
+        })
+    }
+
+    private func transcrire(audio: [Float], reste: [Float], fin: Date) async {
         dernierAudio = audio
         let r = reglages
-        let debut = Date()
+        dernierFichier = try? enregistreur.ecrireFichier(audio)
         do {
-            let fichier = try? enregistreur.ecrireFichier(audio)
-            dernierFichier = fichier
-            let reconnu = try await Transcripteur.shared.transcrire(audio, fichier: fichier, moteur: r.moteur, vocabulaire: r.vocabulaire)
+            let reconnu: String
+            if utiliseMorceaux {
+                if reste.count > 4_000 || morceaux.isEmpty { envoyerMorceau(reste) }
+                var textes: [String] = []
+                for m in morceaux { textes.append(await m.value) }
+                reconnu = textes.filter { !$0.isEmpty }.joined(separator: " ")
+            } else {
+                reconnu = try await Transcripteur.shared.transcrire(audio, fichier: dernierFichier, moteur: r.moteur, vocabulaire: r.vocabulaire)
+            }
+            morceaux = []
             brut = reconnu
+            dureeReconnaissance = Date().timeIntervalSince(fin)
+            let debutRelecture = Date()
             texte = await Self.mettreEnForme(reconnu, reglages: r)
-            dureeTranscription = Date().timeIntervalSince(debut)
-            guard !texte.isEmpty else { return }
+            dureeRelecture = Date().timeIntervalSince(debutRelecture)
+            guard !texte.isEmpty else {
+                await finirActivite(apercu: "Rien reconnu")
+                return
+            }
             let dictee = Dictee(texte: texte, brut: reconnu)
             Partage.shared.derniereDictee = dictee
             Partage.shared.historique = [dictee] + Partage.shared.historique
             UIPasteboard.general.string = texte
             Signal.resultat.envoyer()
+            await finirActivite(apercu: texte)
         } catch {
             erreur = error.localizedDescription
+            await finirActivite(apercu: "Erreur")
         }
     }
 
@@ -171,13 +252,35 @@ final class Controleur: ObservableObject {
         }
     }
 
+    // MARK: - Activité en direct (Dynamic Island)
+
+    private func demarrerActivite() {
+        guard activite == nil, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        let etat = DicteeActivite.ContentState(etat: "ecoute", debut: .now, apercu: "")
+        activite = try? Activity.request(attributes: DicteeActivite(mode: reglages.mode.nom),
+                                         content: .init(state: etat, staleDate: nil), pushType: nil)
+    }
+
+    private func mettreAJourActivite(_ etat: String) async {
+        guard let a = activite else { return }
+        let s = DicteeActivite.ContentState(etat: etat, debut: a.content.state.debut, apercu: "")
+        await a.update(.init(state: s, staleDate: nil))
+    }
+
+    private func finirActivite(apercu: String) async {
+        guard let a = activite else { return }
+        activite = nil
+        let s = DicteeActivite.ContentState(etat: "fini", debut: a.content.state.debut, apercu: String(apercu.prefix(120)))
+        await a.end(.init(state: s, staleDate: nil), dismissalPolicy: .after(.now + 4))
+    }
+
     // MARK: - Session micro (dictée depuis le clavier sans changer d'app)
 
     private func programmerFinSession() {
         minuteurSession?.invalidate()
         let minutes = max(0, reglages.sessionMinutes)
         Partage.shared.sessionJusqua = Date().addingTimeInterval(TimeInterval(minutes * 60))
-        minuteurSession = Timer.scheduledTimer(withTimeInterval: TimeInterval(max(minutes, 0) * 60 + 1), repeats: false) { [weak self] _ in
+        minuteurSession = Timer.scheduledTimer(withTimeInterval: TimeInterval(minutes * 60 + 1), repeats: false) { [weak self] _ in
             Task { @MainActor in self?.finirSession() }
         }
     }

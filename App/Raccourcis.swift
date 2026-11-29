@@ -1,10 +1,22 @@
 import AppIntents
 
-/// Action « Dicter » : à mettre sur le bouton Action (Réglages › Bouton Action › Raccourci › Parole).
-/// Premier appui : la dictée démarre. Deuxième appui : elle s'arrête et le texte part dans le clavier.
-struct DicterIntent: AppIntent {
+/// « Dicter » sur le bouton Action : l'enregistrement démarre SANS ouvrir l'app (Dynamic Island),
+/// un second appui l'arrête ; le texte part dans le clavier Parole et dans le presse-papiers.
+struct DicterIntent: AudioRecordingIntent {
     static let title: LocalizedStringResource = "Dicter avec Parole"
-    static let description = IntentDescription("Lance une dictée, ou l'arrête si elle est en cours.")
+    static let description = IntentDescription("Lance une dictée sans quitter l'app en cours, ou l'arrête si elle est en cours.")
+    static let openAppWhenRun: Bool = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        await Controleur.shared.basculerAsync()
+        return .result()
+    }
+}
+
+/// Variante qui ouvre Parole (pour voir le texte, changer de mode…).
+struct OuvrirEtDicterIntent: AppIntent {
+    static let title: LocalizedStringResource = "Ouvrir Parole et dicter"
     static let openAppWhenRun: Bool = true
 
     @MainActor
@@ -21,5 +33,10 @@ struct RaccourcisParole: AppShortcutsProvider {
             phrases: ["Dicter avec \(.applicationName)", "Dictée \(.applicationName)"],
             shortTitle: "Dicter",
             systemImageName: "mic.fill")
+        AppShortcut(
+            intent: OuvrirEtDicterIntent(),
+            phrases: ["Ouvrir \(.applicationName) et dicter"],
+            shortTitle: "Ouvrir et dicter",
+            systemImageName: "waveform")
     }
 }

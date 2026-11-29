@@ -63,20 +63,20 @@ actor Transcripteur {
         moteur == .apple || (modeleCharge == moteur && whisper != nil)
     }
 
-    func transcrire(_ audio: [Float], fichier: URL?, moteur: Moteur, vocabulaire: [String]) async throws -> String {
+    func transcrire(_ audio: [Float], fichier: URL?, moteur: Moteur, vocabulaire: [String], contexte: String = "") async throws -> String {
         switch moteur {
         case .apple:
             guard let fichier else { throw ErreurTranscription.appleIndisponible }
             return try await transcrireApple(fichier, vocabulaire: vocabulaire)
         default:
             if modeleCharge != moteur { try await preparer(moteur) { _, _ in } }
-            return try await transcrireWhisper(audio, vocabulaire: vocabulaire)
+            return try await transcrireWhisper(audio, vocabulaire: vocabulaire, contexte: contexte)
         }
     }
 
     // MARK: Whisper
 
-    private func transcrireWhisper(_ audio: [Float], vocabulaire: [String]) async throws -> String {
+    private func transcrireWhisper(_ audio: [Float], vocabulaire: [String], contexte: String) async throws -> String {
         guard let whisper else { throw ErreurTranscription.modeleIndisponible }
         var options = DecodingOptions()
         options.task = .transcribe
@@ -87,7 +87,8 @@ actor Transcripteur {
         options.chunkingStrategy = .vad
 
         // L'amorce oriente Whisper : une phrase bien ponctuée + le vocabulaire personnel.
-        let amorce = Self.amorce(vocabulaire)
+        // + la fin du morceau précédent, pour garder le fil d'une phrase coupée à une pause.
+        let amorce = Self.amorce(vocabulaire) + (contexte.isEmpty ? "" : " " + String(contexte.suffix(160)))
         if let tokenizer = whisper.tokenizer {
             let jetons = tokenizer.encode(text: " " + amorce).filter { $0 < tokenizer.specialTokens.specialTokenBegin }
             options.promptTokens = Array(jetons.suffix(200))
@@ -99,7 +100,7 @@ actor Transcripteur {
         texte = texte.replacingOccurrences(of: #"<\|[^|]*\|>"#, with: "", options: .regularExpression)
         texte = texte.trimmingCharacters(in: .whitespacesAndNewlines)
         // Sur un silence, Whisper recrache parfois l'amorce : on l'ignore.
-        if !texte.isEmpty, amorce.localizedCaseInsensitiveContains(texte) { return "" }
+        if !texte.isEmpty, Self.amorce(vocabulaire).localizedCaseInsensitiveContains(texte) { return "" }
         return texte
     }
 
