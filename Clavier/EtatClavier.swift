@@ -287,6 +287,12 @@ final class EtatClavier: ObservableObject {
     }
 
     func arreterDictee() { Signal.arreter.envoyer() }
+
+    /// Éteint le micro gardé prêt par l'app (le point orange disparaît).
+    func couperMicro() {
+        Signal.couperMicro.envoyer()
+        etatDictee = .inactif
+    }
     func annulerDictee() { Signal.annuler.envoyer() }
 
     func rafraichirDictee() {

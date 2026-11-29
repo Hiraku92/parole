@@ -55,6 +55,16 @@ struct ReglagesVue: View {
                     Text("Tant que le micro est prêt (point orange en haut de l'écran), le bouton micro du clavier dicte sans repasser par l'app.")
                 }
 
+                Section {
+                    let lignes = Partage.shared.journal.suffix(40)
+                    if lignes.isEmpty { Text("Vide").foregroundStyle(.secondary) }
+                    ForEach(Array(lignes.enumerated()), id: \.offset) { _, l in
+                        Text(l).font(.caption.monospaced())
+                    }
+                    Button("Copier le journal") { UIPasteboard.general.string = Partage.shared.journal.joined(separator: "\n") }
+                    Button("Effacer le journal", role: .destructive) { Partage.shared.journal = [] }
+                } header: { Text("Journal (diagnostic)") }
+
                 Section("Mise en place") {
                     etape(1, "Réglages › Général › Clavier › Claviers › Ajouter un clavier › Parole.")
                     etape(2, "Touche Parole, puis active « Autoriser l'accès complet » : sans lui, le clavier ne peut pas lire tes dictées.")

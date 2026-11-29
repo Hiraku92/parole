@@ -220,6 +220,18 @@ final class Partage: @unchecked Sendable {
         set { defaults.set(newValue, forKey: "niveau") }
     }
 
+    /// Journal de diagnostic (étapes de la dictée, erreurs), lisible dans Réglages.
+    var journal: [String] {
+        get { defaults.stringArray(forKey: "journal") ?? [] }
+        set { defaults.set(Array(newValue.suffix(150)), forKey: "journal") }
+    }
+
+    func noter(_ message: String) {
+        let heure = Date().formatted(.dateTime.hour().minute().second())
+        journal = journal + ["\(heure) \(message)"]
+        defaults.synchronize()
+    }
+
     func ajouterAuVocabulaire(_ mot: String) {
         let propre = mot.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !propre.isEmpty else { return }
@@ -252,6 +264,7 @@ enum Signal: String {
     case annuler = "io.github.hiraku92.parole.annuler"
     case etatChange = "io.github.hiraku92.parole.etat"
     case resultat = "io.github.hiraku92.parole.resultat"
+    case couperMicro = "io.github.hiraku92.parole.couper"
 
     func envoyer() {
         CFNotificationCenterPostNotification(

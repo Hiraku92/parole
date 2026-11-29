@@ -275,6 +275,13 @@ struct BarreVue: View {
                 }
             }
             if etat.suggestions.isEmpty { Spacer() }
+            if etat.etatDictee == .pret {
+                Button { etat.couperMicro() } label: {
+                    Image(systemName: "mic.slash.fill").font(.system(size: 13)).frame(width: 34, height: 34)
+                }
+                .foregroundStyle(.orange)
+                .accessibilityLabel("Couper le micro")
+            }
         }
     }
 

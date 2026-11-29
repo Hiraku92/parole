@@ -47,6 +47,8 @@ final class Controleur: ObservableObject {
         signaux.ecouter(.demarrer) { [weak self] in self?.demarrer(depuisClavier: true) }
         signaux.ecouter(.arreter) { [weak self] in self?.arreter() }
         signaux.ecouter(.annuler) { [weak self] in self?.annuler() }
+        signaux.ecouter(.couperMicro) { [weak self] in self?.finirSession() }
+        Partage.shared.noter("Lancement de l'app (\(UIApplication.shared.applicationState == .background ? "arrière-plan" : "premier plan"))")
         Partage.shared.etat = .inactif
         // Passage unique à Parakeet (bien plus rapide que Whisper large) pour les installations existantes.
         if !UserDefaults.standard.bool(forKey: "migrationParakeet") {
@@ -103,14 +105,17 @@ final class Controleur: ObservableObject {
         guard etat != .enregistrement, etat != .transcription else { return }
         self.depuisClavier = depuisClavier
         erreur = nil
+        Partage.shared.noter("Démarrage demandé (clavier : \(depuisClavier))")
         guard await AVAudioApplication.requestRecordPermission() else {
             erreur = "Parole n'a pas accès au micro. Autorise-le dans Réglages › Parole."
             return
         }
         do {
             try enregistreur.allumer()
+            Partage.shared.noter("Micro allumé")
         } catch {
             erreur = "Le micro n'a pas pu démarrer : \(error.localizedDescription)"
+            Partage.shared.noter("Échec du micro : \(error.localizedDescription)")
             return
         }
         minuteurSession?.invalidate()
@@ -119,7 +124,7 @@ final class Controleur: ObservableObject {
         morceaux = []
         changerEtat(.enregistrement)
         demarrerPouls()
-        if !depuisClavier { demarrerActivite() }
+        if !depuisClavier { demarrerActivite(); Partage.shared.noter("Activité en direct : \(activite == nil ? "non" : "oui")") }
         surveillerPauses()
         if reglages.relectureIA { Relecture.prechauffer(mode: reglages.mode, vocabulaire: reglages.vocabulaire) }
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
